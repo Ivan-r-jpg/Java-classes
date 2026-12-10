@@ -2,6 +2,9 @@ package org.example;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -62,5 +65,39 @@ public class ProgramTests {
 
         assertEquals(someClothes, newClothes);
         assertNotSame(someClothes, newClothes);
+    }
+
+    @Test
+    public void derivedClassesConstructorTest() {
+        Pants pants = new Pants("Levi's", "Джинс", Size.L, 120, 5, 105.5, "regular");
+        assertEquals("Levi's", pants.getBrand());
+        assertEquals(105.5, pants.getLength());
+        assertEquals("regular", pants.getFit());
+
+        Shirts shirt = new Shirts("Zara", "Бавовна", Size.M, 60, 8, "Довгий", true);
+        assertEquals("Довгий", shirt.getSleeveType());
+        assertTrue(shirt.isHasCollar());
+    }
+
+    @Test
+    public void derivedClassesExceptionTest() {
+        assertThrows(IllegalArgumentException.class, () ->
+                new Pants("Levi's", "Джинс", Size.L, 120, 5, -10, "slim"));
+        assertThrows(IllegalArgumentException.class, () ->
+                new Pants("Levi's", "Джинс", Size.L, 120, 5, 100, "   "));
+        assertThrows(IllegalArgumentException.class, () ->
+                new Shirts("Zara", "Бавовна", Size.M, 60, 8, "", true));
+    }
+
+    @Test
+    public void polymorphismTest() {
+        List<Clothes> list = new ArrayList<>();
+        list.add(new Clothes("Nike", "Бавовна", Size.M, 50, 10));
+        list.add(new Pants("Levi's", "Джинс", Size.L, 120, 5, 105, "slim"));
+        list.add(new Shirts("Zara", "Льон", Size.S, 70, 3, "Короткий", false));
+
+        assertEquals(3, list.size());
+        assertTrue(list.get(1).toString().contains("Довжина штанів: 105.0"));
+        assertTrue(list.get(2).toString().contains("Тип рукава: Короткий"));
     }
 }
