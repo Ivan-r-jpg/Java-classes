@@ -85,11 +85,11 @@ public class Clothes {
     /**
      * Сетер для встановлення значення назви бренду в об'єкт.
      * Всередині методу виконується перевірка на коректність внесеного значення.
-     * @param brand об'єкт класу Brand
+     * @param brand назва бренду
      * @throws IllegalArgumentException Якщо встановлений бренд має порожнє або null значення
      */
     public void setBrand(String brand) {
-        if (brand == null) {
+        if (brand == null || brand.trim().isEmpty()) {
             throw new IllegalArgumentException("Поле brand має бути заповненим!");
         }
         this.brand = brand;
@@ -163,7 +163,7 @@ public class Clothes {
      */
     @Override
     public String toString(){
-        return "\nЦіна одягу: " + this.price + this.brand + "\nМатеріал: " + this.material
+        return "\nЦіна одягу: " + this.price + "\nБренд: " + this.brand + "\nМатеріал: " + this.material
                 + "\nРозмір: " + this.size
                 + "\nКількість на складі: " + this.quantity;
     }
