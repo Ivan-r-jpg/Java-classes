@@ -5,8 +5,9 @@ import java.util.Objects;
 /**
  * Клас Clothes описує одяг.
  * Містить приватні поля: ціна, бренд, матеріал, розмір, кількість на складі.
+ * Містить статичне поле objectsCount та відповідний для отримання його значення метод getObjectsCount().
  * Містить сетери та гетери по всім полям.
- * Містить порожній та конструктор з параметрами.
+ * Містить порожній, конструктор з параметрами та конструктор копіювання.
  * Містить перевизначені методи: toString() та equals(Object o).
  */
 public class Clothes {
@@ -19,7 +20,7 @@ public class Clothes {
 
     /**
      * Порожній конструктор.
-     * ПОтрібний для того аби швидко створити порожній екземпляр класу.
+     * Потрібний для того аби швидко створити порожній екземпляр класу.
      */
     public Clothes(){
         objectsCount++;
@@ -27,12 +28,11 @@ public class Clothes {
 
     /**
      * Конструктор з параметрами.
-     * Містить аргументи:
-     * @param brand
-     * @param material
-     * @param size
-     * @param price
-     * @param quantity
+     * @param brand об'єкт класу Brand
+     * @param material матеріал тканини
+     * @param size розмір одягу
+     * @param price ціна
+     * @param quantity к-сть на складі
      */
     public Clothes(Brand brand, String material, Size size, double price, int quantity) {
         setBrand(brand);
@@ -46,6 +46,7 @@ public class Clothes {
     /**
      * Конструктор копіювання.
      * @param other (інший об'єкт класу Clothes)
+     * @throws NullPointerException Якщо передано порожній об'єкт класу
      */
     public Clothes(Clothes other) {
         if (other == null) throw new NullPointerException();
@@ -57,6 +58,7 @@ public class Clothes {
         setQuantity(other.getQuantity());
         objectsCount++;
     }
+
     /**
      * Гетер для повернення значення ціни об'єкта.
      * @return this.price
@@ -68,8 +70,8 @@ public class Clothes {
     /**
      * Сетер для встановлення значення ціни в об'єкт.
      * Всередині методу виконується перевірка на коректність внесеного значення.
-     * Якщо встановлена ціна менше нуля, то метод кине виняток типу IllegalArgumentException.
-     * @param price
+     * @param price ціна
+     * @throws IllegalArgumentException Якщо встановлена ціна менше нуля
      */
     public void setPrice(double price) {
         if (price < 0) {
@@ -89,8 +91,8 @@ public class Clothes {
     /**
      * Сетер для встановлення значення назви бренду в об'єкт.
      * Всередині методу виконується перевірка на коректність внесеного значення.
-     * Якщо встановлений бренд має порожнє або null значення, то метод кине виняток типу IllegalArgumentException.
-     * @param brand
+     * @param brand об'єкт класу Brand
+     * @throws IllegalArgumentException Якщо встановлений бренд має порожнє або null значення
      */
     public void setBrand(Brand brand) {
         if (brand == null) {
@@ -110,8 +112,8 @@ public class Clothes {
     /**
      * Сетер для встановлення значення назви матеріалу в об'єкт.
      * Всередині методу виконується перевірка на коректність внесеного значення.
-     * Якщо встановлений матеріал має порожнє або null значення, то метод кине виняток типу IllegalArgumentException.
-     * @param material
+     * @param material матеріал тканини
+     * @throws IllegalArgumentException Якщо встановлений матеріал має порожнє або null значення
      */
     public void setMaterial(String material) {
         if (material == null || material.trim().isEmpty()) {
@@ -131,8 +133,8 @@ public class Clothes {
     /**
      * Сетер для встановлення значення розміру в об'єкт.
      * Всередині методу виконується перевірка на коректність внесеного значення.
-     * Якщо встановлений розмір має порожнє або null значення, то метод кине виняток типу IllegalArgumentException.
-     * @param size
+     * @param size розмір одягу
+     * @throws IllegalArgumentException Якщо встановлений розмір має порожнє або null значення
      */
     public void setSize(Size size) {
         if (size == null) {
@@ -150,8 +152,8 @@ public class Clothes {
     /**
      * Сетер для встановлення значення кількості залишків в об'єкт.
      * Всередині методу виконується перевірка на коректність внесеного значення.
-     * Якщо встановлене значення менше нуля, то метод кине виняток типу IllegalArgumentException.
-     * @param quantity
+     * @param quantity к-сть на складі
+     * @throws IllegalArgumentException Якщо встановлене значення менше нуля
      */
     public void setQuantity(int quantity) {
         if (quantity < 0) {
@@ -167,6 +169,7 @@ public class Clothes {
     public static int getObjectsCount() {
         return objectsCount;
     }
+
     /**
      * Перевизначений метод toString().
      * Повертає опис об'єкта типу Clothes.
