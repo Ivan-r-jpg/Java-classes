@@ -22,8 +22,7 @@ public class Main {
             System.out.println("\nЛаскаво просимо у меню програми (Оберіть одну з наступних дій):" +
                     "\n1 - Створити новий об'єкт;" +
                     "\n2 - Вивести інформацію про всі об'єкти;" +
-                    "\n3 - Вивести загальну кількість створених об'єктів;" +
-                    "\n4 - Завершити роботу.\n");
+                    "\n3 - Завершити роботу.\n");
             System.out.print("-> Введіть ваш вибір: ");
             String choice = sc.nextLine().trim();
             while(choice.isEmpty())
@@ -38,10 +37,7 @@ public class Main {
                         while (!status) {
                             try {
                                 System.out.print("\nНазвіть бренд одягу: ");
-                                String brandName = sc.nextLine();
-                                System.out.print("Назвіть країну-виробник бренду: ");
-                                String brandCountry = sc.nextLine();
-                                Brand clothesBrand = new Brand(brandName, brandCountry);
+                                String brand = sc.nextLine();
                                 System.out.print("Оберіть розмір одягу (" + Arrays.toString(Size.values()) + "): ");
                                 Size size = Size.valueOf(sc.nextLine().trim().toUpperCase());
                                 System.out.print("Вкажіть матеріал з чого вироблений одяг: ");
@@ -51,7 +47,7 @@ public class Main {
                                 System.out.print("Введіть кількість даного одягу на складі: ");
                                 int quantity = Integer.parseInt(sc.nextLine());
 
-                                clothesArr.add(new Clothes(clothesBrand, material, size, price, quantity));
+                                clothesArr.add(new Clothes(brand, material, size, price, quantity));
                                 System.out.println("\n[УВАГА] - Об'єкт класу Clothes успішно створено!");
                                 status = true;
                             }
@@ -81,10 +77,6 @@ public class Main {
                         }
                         break;
                 case "3":
-                    int objectsCount = Clothes.getObjectsCount();
-                    System.out.println("\n[ПОВІДОМЛЕННЯ] - Кількість створених об'єктів станом на зараз: " + objectsCount + " шт.");
-                    break;
-                case "4":
                     System.out.println("\n[УВАГА] - Завершення роботи програми...");
                     isProgramRunning = false;
                     break;

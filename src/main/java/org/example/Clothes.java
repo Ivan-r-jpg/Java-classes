@@ -5,15 +5,13 @@ import java.util.Objects;
 /**
  * Клас Clothes описує одяг.
  * Містить приватні поля: ціна, бренд, матеріал, розмір, кількість на складі.
- * Містить статичне поле objectsCount та відповідний для отримання його значення метод getObjectsCount().
  * Містить сетери та гетери по всім полям.
  * Містить порожній, конструктор з параметрами та конструктор копіювання.
  * Містить перевизначені методи: toString() та equals(Object o).
  */
 public class Clothes {
-    private static int objectsCount = 0;
     private double price;
-    private Brand brand;
+    private String brand;
     private String material;
     private Size size;
     private int quantity;
@@ -22,9 +20,7 @@ public class Clothes {
      * Порожній конструктор.
      * Потрібний для того аби швидко створити порожній екземпляр класу.
      */
-    public Clothes(){
-        objectsCount++;
-    }
+    public Clothes(){}
 
     /**
      * Конструктор з параметрами.
@@ -34,13 +30,12 @@ public class Clothes {
      * @param price ціна
      * @param quantity к-сть на складі
      */
-    public Clothes(Brand brand, String material, Size size, double price, int quantity) {
+    public Clothes(String brand, String material, Size size, double price, int quantity) {
         setBrand(brand);
         setMaterial(material);
         setSize(size);
         setPrice(price);
         setQuantity(quantity);
-        objectsCount++;
     }
 
     /**
@@ -56,7 +51,6 @@ public class Clothes {
         setSize(other.getSize());
         setPrice(other.getPrice());
         setQuantity(other.getQuantity());
-        objectsCount++;
     }
 
     /**
@@ -84,7 +78,7 @@ public class Clothes {
      * Гетер для повернення значення назви бренду об'єкта.
      * @return this.brand
      */
-    public Brand getBrand() {
+    public String getBrand() {
         return brand;
     }
 
@@ -94,7 +88,7 @@ public class Clothes {
      * @param brand об'єкт класу Brand
      * @throws IllegalArgumentException Якщо встановлений бренд має порожнє або null значення
      */
-    public void setBrand(Brand brand) {
+    public void setBrand(String brand) {
         if (brand == null) {
             throw new IllegalArgumentException("Поле brand має бути заповненим!");
         }
@@ -160,14 +154,6 @@ public class Clothes {
             throw new IllegalArgumentException("Кількість товару не може бути менше нуля!");
         }
         this.quantity = quantity;
-    }
-
-    /**
-     * Гетер, що повертає кількість об'єктів у класі.
-     * @return objectsCount
-     */
-    public static int getObjectsCount() {
-        return objectsCount;
     }
 
     /**
