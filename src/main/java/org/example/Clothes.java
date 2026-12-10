@@ -44,6 +44,20 @@ public class Clothes {
     }
 
     /**
+     * Конструктор копіювання.
+     * @param other (інший об'єкт класу Clothes)
+     */
+    public Clothes(Clothes other) {
+        if (other == null) throw new NullPointerException();
+
+        objectsCount++;
+        setBrand(other.getBrand());
+        setMaterial(other.getMaterial());
+        setSize(other.getSize());
+        setPrice(other.getPrice());
+        setQuantity(other.getQuantity());
+    }
+    /**
      * Гетер для повернення значення ціни об'єкта.
      * @return this.price
      */
@@ -147,7 +161,7 @@ public class Clothes {
     }
 
     /**
-     * Гетер, що повертає кількість об'єктів у класі
+     * Гетер, що повертає кількість об'єктів у класі.
      * @return objectsCount
      */
     public static int getObjectsCount() {
