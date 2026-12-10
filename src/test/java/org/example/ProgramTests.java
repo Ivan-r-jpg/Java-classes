@@ -3,6 +3,7 @@ package org.example;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class ProgramTests {
 
@@ -10,6 +11,9 @@ public class ProgramTests {
     public void setterExceptionTest(){
         Clothes clothes = new Clothes();
         assertThrows(IllegalArgumentException.class, () -> {clothes.setBrand(null);});
+
+        Brand brand = new Brand();
+        assertThrows(IllegalArgumentException.class, () -> {brand.setName(null);});
     }
 
     @Test
@@ -33,6 +37,16 @@ public class ProgramTests {
             new Clothes(new Brand("Zoho", "Some country"), "Синтетика", Size.S, 25, -10);
         });
         assertEquals("Кількість товару не може бути менше нуля!", exQuantity.getMessage());
+
+        IllegalArgumentException exBrandName = assertThrows(IllegalArgumentException.class, () -> {
+            new Brand(null, "Some country");
+        });
+        assertEquals("Поле name класу Brand має бути заповненим!", exBrandName.getMessage());
+
+        IllegalArgumentException exBrandCountry = assertThrows(IllegalArgumentException.class, () -> {
+            new Brand("Some name", null);
+        });
+        assertEquals("Поле country класу Brand має бути заповненим!", exBrandCountry.getMessage());
     }
 
     @Test
@@ -52,5 +66,21 @@ public class ProgramTests {
         assertEquals(clothes1, clothes2);
         Clothes clothes3 = new Clothes(new Brand("Adidas", "Some country"), "Льон", Size.S, 95, 0);
         assertNotEquals(clothes3, clothes1);
+    }
+
+    @Test
+    public void incrementTest(){
+        int countBefore = Clothes.getObjectsCount();
+        Clothes someClothes = new Clothes();
+        assertEquals(countBefore+1, Clothes.getObjectsCount());
+    }
+
+    @Test
+    public void copyTest(){
+        Clothes someClothes = new Clothes(new Brand("Nike", "USA"), "Бавовна", Size.M, 100, 5);
+        Clothes newClothes = new Clothes(someClothes);
+
+        assertEquals(someClothes, newClothes);
+        assertNotSame(someClothes, newClothes);
     }
 }
