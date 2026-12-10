@@ -1,6 +1,7 @@
 package org.example;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
 
@@ -37,8 +38,8 @@ public class Main {
                             try {
                                 System.out.print("\nНазвіть бренд одягу: ");
                                 String brand = sc.nextLine();
-                                System.out.print("Оберіть розмір одягу ('S', 'M', 'L' або власне значення): ");
-                                String size = sc.nextLine();
+                                System.out.print("Оберіть розмір одягу (" + Arrays.toString(Size.values()) + "): ");
+                                Size size = Size.valueOf(sc.nextLine().trim().toUpperCase());
                                 System.out.print("Вкажіть матеріал з чого вироблений одяг: ");
                                 String material = sc.nextLine();
                                 System.out.print("Назвіть ціну даного одягу ($): ");

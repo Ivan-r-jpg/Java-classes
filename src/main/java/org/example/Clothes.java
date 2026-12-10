@@ -13,7 +13,7 @@ public class Clothes {
     private double price;
     private String brand;
     private String material;
-    private String size;
+    private Size size;
     private int quantity;
 
     /**
@@ -31,7 +31,7 @@ public class Clothes {
      * @param price
      * @param quantity
      */
-    public Clothes(String brand, String material, String size, double price, int quantity) {
+    public Clothes(String brand, String material, Size size, double price, int quantity) {
         setBrand(brand);
         setMaterial(material);
         setSize(size);
@@ -106,7 +106,7 @@ public class Clothes {
      * Гетер для повернення значення розміру об'єкта.
      * @return this.size
      */
-    public String getSize() {
+    public Size getSize() {
         return size;
     }
 
@@ -116,8 +116,8 @@ public class Clothes {
      * Якщо встановлений розмір має порожнє або null значення, то метод кине виняток типу IllegalArgumentException.
      * @param size
      */
-    public void setSize(String size) {
-        if (size == null || size.trim().isEmpty()) {
+    public void setSize(Size size) {
+        if (size == null) {
             throw new IllegalArgumentException("Поле size має бути заповненим!");
         }
         this.size = size;
