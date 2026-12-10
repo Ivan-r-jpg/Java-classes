@@ -22,7 +22,8 @@ public class Main {
             System.out.println("\nЛаскаво просимо у меню програми (Оберіть одну з наступних дій):" +
                     "\n1 - Створити новий об'єкт;" +
                     "\n2 - Вивести інформацію про всі об'єкти;" +
-                    "\n3 - Завершити роботу.\n");
+                    "\n3 - Вивести загальну кількість створених об'єктів;" +
+                    "\n4 - Завершити роботу.\n");
             System.out.print("-> Введіть ваш вибір: ");
             String choice = sc.nextLine().trim();
             while(choice.isEmpty())
@@ -77,6 +78,10 @@ public class Main {
                         }
                         break;
                 case "3":
+                    int objectsCount = Clothes.getObjectsCount();
+                    System.out.println("\n[ПОВІДОМЛЕННЯ] - Кількість створених об'єктів станом на зараз: " + objectsCount + " шт.");
+                    break;
+                case "4":
                     System.out.println("\n[УВАГА] - Завершення роботи програми...");
                     isProgramRunning = false;
                     break;

@@ -10,6 +10,7 @@ import java.util.Objects;
  * Містить перевизначені методи: toString() та equals(Object o).
  */
 public class Clothes {
+    private static int objectsCount = 0;
     private double price;
     private String brand;
     private String material;
@@ -20,7 +21,9 @@ public class Clothes {
      * Порожній конструктор.
      * ПОтрібний для того аби швидко створити порожній екземпляр класу.
      */
-    public Clothes(){}
+    public Clothes(){
+        objectsCount++;
+    }
 
     /**
      * Конструктор з параметрами.
@@ -32,6 +35,7 @@ public class Clothes {
      * @param quantity
      */
     public Clothes(String brand, String material, Size size, double price, int quantity) {
+        objectsCount++;
         setBrand(brand);
         setMaterial(material);
         setSize(size);
@@ -142,6 +146,13 @@ public class Clothes {
         this.quantity = quantity;
     }
 
+    /**
+     * Гетер, що повертає кількість об'єктів у класі
+     * @return objectsCount
+     */
+    public static int getObjectsCount() {
+        return objectsCount;
+    }
     /**
      * Перевизначений метод toString().
      * Повертає опис об'єкта типу Clothes.
