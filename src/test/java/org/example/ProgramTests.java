@@ -15,30 +15,30 @@ public class ProgramTests {
     @Test
     public void constructorExceptionTest() {
         IllegalArgumentException exMaterial = assertThrows(IllegalArgumentException.class, () -> {
-            new Clothes("Zoho", null, null, -2, -10);
+            new Clothes(new Brand("Zoho", "Some country"), null, null, -2, -10);
         });
         assertEquals("Поле material має бути заповненим!", exMaterial.getMessage());
 
         IllegalArgumentException exSize = assertThrows(IllegalArgumentException.class, () -> {
-            new Clothes("Zoho", "Синтетика", null, -2, -10);
+            new Clothes(new Brand("Zoho", "Some country"), "Синтетика", null, -2, -10);
         });
         assertEquals("Поле size має бути заповненим!", exSize.getMessage());
 
         IllegalArgumentException exPrice = assertThrows(IllegalArgumentException.class, () -> {
-            new Clothes("Zoho", "Синтетика", Size.S, -2, -10);
+            new Clothes(new Brand("Zoho", "Some country"), "Синтетика", Size.S, -2, -10);
         });
         assertEquals("Ціна не може бути менше нуля!", exPrice.getMessage());
 
         IllegalArgumentException exQuantity = assertThrows(IllegalArgumentException.class, () -> {
-            new Clothes("Zoho", "Синтетика", Size.S, 25, -10);
+            new Clothes(new Brand("Zoho", "Some country"), "Синтетика", Size.S, 25, -10);
         });
         assertEquals("Кількість товару не може бути менше нуля!", exQuantity.getMessage());
     }
 
     @Test
     public void constructorTest(){
-        Clothes clothes = new Clothes("Nike", "Шовк", Size.M, 100, 10);
-        assertEquals("Nike", clothes.getBrand());
+        Clothes clothes = new Clothes(new Brand("Nike", "Some country"), "Шовк", Size.M, 100, 10);
+        assertEquals(new Brand("Nike", "Some country"), clothes.getBrand());
         assertEquals("Шовк", clothes.getMaterial());
         assertEquals(Size.M, clothes.getSize());
         assertEquals(100, clothes.getPrice());
@@ -47,10 +47,10 @@ public class ProgramTests {
 
     @Test
     public void objectsTest(){
-        Clothes clothes1 = new Clothes("Zara", "Конопля", Size.S, 95, 0);
-        Clothes clothes2 = new Clothes("Zara", "Конопля", Size.S, 95, 0);
+        Clothes clothes1 = new Clothes(new Brand("Zara", "Some country"), "Конопля", Size.S, 95, 0);
+        Clothes clothes2 = new Clothes(new Brand("Zara", "Some country"), "Конопля", Size.S, 95, 0);
         assertEquals(clothes1, clothes2);
-        Clothes clothes3 = new Clothes("Adidas", "Льон", Size.S, 95, 0);
+        Clothes clothes3 = new Clothes(new Brand("Adidas", "Some country"), "Льон", Size.S, 95, 0);
         assertNotEquals(clothes3, clothes1);
     }
 }

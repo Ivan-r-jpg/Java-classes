@@ -12,7 +12,7 @@ import java.util.Objects;
 public class Clothes {
     private static int objectsCount = 0;
     private double price;
-    private String brand;
+    private Brand brand;
     private String material;
     private Size size;
     private int quantity;
@@ -34,13 +34,13 @@ public class Clothes {
      * @param price
      * @param quantity
      */
-    public Clothes(String brand, String material, Size size, double price, int quantity) {
-        objectsCount++;
+    public Clothes(Brand brand, String material, Size size, double price, int quantity) {
         setBrand(brand);
         setMaterial(material);
         setSize(size);
         setPrice(price);
         setQuantity(quantity);
+        objectsCount++;
     }
 
     /**
@@ -50,12 +50,12 @@ public class Clothes {
     public Clothes(Clothes other) {
         if (other == null) throw new NullPointerException();
 
-        objectsCount++;
         setBrand(other.getBrand());
         setMaterial(other.getMaterial());
         setSize(other.getSize());
         setPrice(other.getPrice());
         setQuantity(other.getQuantity());
+        objectsCount++;
     }
     /**
      * Гетер для повернення значення ціни об'єкта.
@@ -82,7 +82,7 @@ public class Clothes {
      * Гетер для повернення значення назви бренду об'єкта.
      * @return this.brand
      */
-    public String getBrand() {
+    public Brand getBrand() {
         return brand;
     }
 
@@ -92,8 +92,8 @@ public class Clothes {
      * Якщо встановлений бренд має порожнє або null значення, то метод кине виняток типу IllegalArgumentException.
      * @param brand
      */
-    public void setBrand(String brand) {
-        if (brand == null || brand.trim().isEmpty()) {
+    public void setBrand(Brand brand) {
+        if (brand == null) {
             throw new IllegalArgumentException("Поле brand має бути заповненим!");
         }
         this.brand = brand;
@@ -174,8 +174,7 @@ public class Clothes {
      */
     @Override
     public String toString(){
-        return "\nЦіна одягу: " + this.price + "\nБренд одягу: "
-                + this.brand + "\nМатеріал: " + this.material
+        return "\nЦіна одягу: " + this.price + this.brand + "\nМатеріал: " + this.material
                 + "\nРозмір: " + this.size
                 + "\nКількість на складі: " + this.quantity;
     }

@@ -38,7 +38,10 @@ public class Main {
                         while (!status) {
                             try {
                                 System.out.print("\nНазвіть бренд одягу: ");
-                                String brand = sc.nextLine();
+                                String brandName = sc.nextLine();
+                                System.out.print("Назвіть країну-виробник бренду: ");
+                                String brandCountry = sc.nextLine();
+                                Brand clothesBrand = new Brand(brandName, brandCountry);
                                 System.out.print("Оберіть розмір одягу (" + Arrays.toString(Size.values()) + "): ");
                                 Size size = Size.valueOf(sc.nextLine().trim().toUpperCase());
                                 System.out.print("Вкажіть матеріал з чого вироблений одяг: ");
@@ -48,7 +51,7 @@ public class Main {
                                 System.out.print("Введіть кількість даного одягу на складі: ");
                                 int quantity = Integer.parseInt(sc.nextLine());
 
-                                clothesArr.add(new Clothes(brand, material, size, price, quantity));
+                                clothesArr.add(new Clothes(clothesBrand, material, size, price, quantity));
                                 System.out.println("\n[УВАГА] - Об'єкт класу Clothes успішно створено!");
                                 status = true;
                             }
@@ -86,7 +89,7 @@ public class Main {
                     isProgramRunning = false;
                     break;
                     default:
-                        System.out.println("[УВАГА] - Оберіть один із варіантів виконання програми! (1 або 2 або 3)");
+                        System.out.println("[УВАГА] - Оберіть один із варіантів виконання програми! (1 або 2 або 3 або 4)");
                         break;
             }
         }
