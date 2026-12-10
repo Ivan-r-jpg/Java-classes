@@ -14,6 +14,12 @@ public class Shirts extends Clothes{
         setHasCollar(hasCollar);
     }
 
+    public Shirts(Shirts other){
+        super(other);
+        setSleeveType(other.getSleeveType());
+        setHasCollar(other.isHasCollar());
+    }
+
     public String getSleeveType() {
         return sleeveType;
     }

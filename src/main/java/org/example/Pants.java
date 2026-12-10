@@ -19,6 +19,12 @@ public class Pants extends Clothes {
         return length;
     }
 
+    public Pants(Pants other){
+        super(other);
+        setLength(other.getLength());
+        setFit(other.getFit());
+    }
+
     public void setLength(double length) {
         if(length <= 0){
             throw new IllegalArgumentException("Довжина штанів не може дорівнювати або бути менше нуля!");
