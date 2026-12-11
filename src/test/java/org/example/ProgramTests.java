@@ -77,6 +77,19 @@ public class ProgramTests {
         Shirts shirt = new Shirts("Zara", "Бавовна", Size.M, 60, 8, "Довгий", true);
         assertEquals("Довгий", shirt.getSleeveType());
         assertTrue(shirt.isHasCollar());
+
+        Dress dress = new Dress("Gucci", "Шовк", Size.S, 300, 2, 65.0,
+                "Червоний", 92.0, 88.0);
+        assertEquals("Gucci", dress.getBrand());
+        assertEquals(65.0, dress.getWaistCircumference());
+        assertEquals("Червоний", dress.getDressColor());
+        assertEquals(92.0, dress.getHipCircumference());
+        assertEquals(88.0, dress.getChestCircumference());
+
+        Jacket jacket = new Jacket("The North Face", "Нейлон", Size.XL, 250, 4,
+                "Пуховик", true);
+        assertEquals("Пуховик", jacket.getJacketType());
+        assertTrue(jacket.isHasCuff());
     }
 
     @Test
@@ -85,8 +98,27 @@ public class ProgramTests {
                 new Pants("Levi's", "Джинс", Size.L, 120, 5, -10, "slim"));
         assertThrows(IllegalArgumentException.class, () ->
                 new Pants("Levi's", "Джинс", Size.L, 120, 5, 100, "   "));
+
         assertThrows(IllegalArgumentException.class, () ->
                 new Shirts("Zara", "Бавовна", Size.M, 60, 8, "", true));
+
+        assertThrows(IllegalArgumentException.class, () ->
+                new Dress("Gucci", "Шовк", Size.S, 300, 2, 0,
+                        "Червоний", 92.0, 88.0));
+        assertThrows(IllegalArgumentException.class, () ->
+                new Dress("Gucci", "Шовк", Size.S, 300, 2, 65.0,
+                        "   ", 92.0, 88.0));
+        assertThrows(IllegalArgumentException.class, () ->
+                new Dress("Gucci", "Шовк", Size.S, 300, 2, 65.0,
+                        "Червоний", -5, 88.0));
+        assertThrows(IllegalArgumentException.class, () ->
+                new Dress("Gucci", "Шовк", Size.S, 300, 2, 65.0,
+                        "Червоний", 92.0, 0));
+
+        assertThrows(IllegalArgumentException.class, () ->
+                new Jacket("The North Face", "Нейлон", Size.XL, 250, 4, "", true));
+        assertThrows(IllegalArgumentException.class, () ->
+                new Jacket("The North Face", "Нейлон", Size.XL, 250, 4, null, false));
     }
 
     @Test
@@ -99,5 +131,12 @@ public class ProgramTests {
         assertEquals(3, list.size());
         assertTrue(list.get(1).toString().contains("Довжина штанів: 105.0"));
         assertTrue(list.get(2).toString().contains("Тип рукава: Короткий"));
+
+        list.add(new Dress("Gucci", "Шовк", Size.S, 300, 2, 65.0, "Червоний", 92.0, 88.0));
+        list.add(new Jacket("The North Face", "Нейлон", Size.XL, 250, 4, "Пуховик", true));
+
+        assertEquals(5, list.size());
+        assertTrue(list.get(3).toString().contains("Колір сукні: Червоний"));
+        assertTrue(list.get(4).toString().contains("Тип куртки: Пуховик"));
     }
 }
