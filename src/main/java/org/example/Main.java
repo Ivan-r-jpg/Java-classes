@@ -19,7 +19,8 @@ public class Main {
         Scanner sc = new Scanner(System.in);
         boolean status = false;
         boolean isProgramRunning = true;
-        List<Clothes> clothesArr = new ArrayList<Clothes>();
+        final String FILE_NAME = "input.json";
+        List<Clothes> clothesArr = FileManager.loadFromJson(FILE_NAME);
         while (isProgramRunning) {
             System.out.println("\nЛаскаво просимо у меню програми (Оберіть одну з наступних дій):" +
                     "\n1 - Створити новий об'єкт;" +
@@ -28,7 +29,7 @@ public class Main {
             System.out.print("-> Введіть ваш вибір: ");
             String choice = sc.nextLine().trim();
             while (choice.trim().isEmpty()) {
-                System.out.print("\n[ПОМИЛКА] - Вибір не може бути порожнім!\nВведіть ваш вибір: ");
+                System.out.print("\n[ПОМИЛКА] - Вибір не може бути порожнім!\n\nВведіть ваш вибір: ");
                 choice = sc.nextLine().trim();
             }
             switch (choice) {
@@ -45,7 +46,7 @@ public class Main {
                         System.out.print("-> Введіть ваш вибір: ");
                         choice = sc.nextLine().trim();
                         while (choice.trim().isEmpty()) {
-                            System.out.print("\n[ПОМИЛКА] - Вибір не може бути порожнім!\nВведіть ваш вибір: ");
+                            System.out.print("\n[ПОМИЛКА] - Вибір не може бути порожнім!\n\nВведіть ваш вибір: ");
                             choice = sc.nextLine().trim();
                         }
                         switch (choice) {
@@ -181,7 +182,7 @@ public class Main {
                                 isSubMenuRunning = false;
                                 break;
                             default:
-                                System.out.println("[УВАГА] - Оберіть один із варіантів виконання програми!");
+                                System.out.println("\n[УВАГА] - Оберіть один із варіантів виконання програми!");
                                 break;
                         }
                     }
@@ -200,11 +201,12 @@ public class Main {
                     }
                     break;
                 case "3":
+                    FileManager.saveToJson(clothesArr, FILE_NAME);
                     System.out.println("\n[УВАГА] - Завершення роботи програми...");
                     isProgramRunning = false;
                     break;
                 default:
-                    System.out.println("[УВАГА] - Оберіть один із варіантів виконання програми! (1 або 2 або 3)");
+                    System.out.println("\n[УВАГА] - Оберіть один із варіантів виконання програми! (1 або 2 або 3)");
                     break;
             }
         }
