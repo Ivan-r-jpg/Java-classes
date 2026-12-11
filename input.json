@@ -1,0 +1,52 @@
+[
+  {
+    "type": "Clothes",
+    "price": 85.0,
+    "brand": "Nike",
+    "material": "Бавовна",
+    "size": "M",
+    "quantity": 12
+  },
+  {
+    "type": "Pants",
+    "price": 120.0,
+    "brand": "Levi's",
+    "material": "Джинс",
+    "size": "L",
+    "quantity": 5,
+    "length": 105.5,
+    "fit": "slim"
+  },
+  {
+    "type": "Shirts",
+    "price": 70.0,
+    "brand": "Zara",
+    "material": "Льон",
+    "size": "S",
+    "quantity": 8,
+    "sleeveType": "Довгий",
+    "hasCollar": true
+  },
+  {
+    "type": "Dress",
+    "price": 240.0,
+    "brand": "Mango",
+    "material": "Шовк",
+    "size": "S",
+    "quantity": 3,
+    "waistCircumference": 65.0,
+    "dressColor": "Червоний",
+    "hipCircumference": 92.0,
+    "chestCircumference": 88.0
+  },
+  {
+    "type": "Jacket",
+    "price": 250.0,
+    "brand": "The North Face",
+    "material": "Нейлон",
+    "size": "XL",
+    "quantity": 4,
+    "jacketType": "Пуховик",
+    "hasCuff": true
+  }
+]
