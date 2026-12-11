@@ -65,7 +65,7 @@ public class Pants extends Clothes {
     }
 
     /**
-     * Сетер для отримання типу крою штанів
+     * Гетер для отримання типу крою штанів
      * @return this.fit
      */
     public String getFit() {

@@ -65,7 +65,7 @@ public class Jacket extends Clothes {
     }
 
     /**
-     * Метод для отримання ознаки наявності манжета у куртці
+     * Гетер для отримання ознаки наявності манжета у куртці.
      * @return this.hasCuff
      */
     public boolean isHasCuff() {
@@ -73,7 +73,7 @@ public class Jacket extends Clothes {
     }
 
     /**
-     * Сетер для встановлення ознаки наявності манжета у куртці
+     * Сетер для встановлення ознаки наявності манжета у куртці.
      * @param hasCuff наявність манжета у куртці
      */
     public void setHasCuff(boolean hasCuff) {
