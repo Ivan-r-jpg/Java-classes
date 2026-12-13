@@ -254,10 +254,17 @@ public class Main {
             switch (choice) {
                 case "1":
                 results.clear();
-                System.out.print("Введіть назву бренду, за яким плануєте шукати: ");
+                System.out.print("Введіть назву бренду, за яким плануєте шукати речі: ");
                 String brand = sc.nextLine().trim();
                 results = searchByBrand (clothesArr, brand);
                 printResult(results);
+                break;
+                case "2":
+                    results.clear();
+                    System.out.print("Введіть розмір одягу, за яким плануєте шукати речі (" + Arrays.toString(Size.values()) + "): ");
+                    Size size = Size.valueOf(sc.nextLine().trim().toUpperCase());
+                    results = searchBySize (clothesArr, size);
+                    printResult(results);
             }
         }
     }
@@ -277,13 +284,22 @@ public class Main {
     }
 
     private static List<Clothes> searchByBrand(List<Clothes> list, String brand) {
-        List<Clothes> result = new ArrayList<Clothes>();
+        List<Clothes> results = new ArrayList<Clothes>();
         for (Clothes item : list) {
             if(item.getBrand().equalsIgnoreCase(brand)) {
-                result.add(item);
+                results.add(item);
             }
         }
-        return result;
+        return results;
     }
 
+    private static List<Clothes> searchBySize(List<Clothes> list, Size size) {
+        List<Clothes> results = new ArrayList<Clothes>();
+        for (Clothes item : list) {
+            if (item.getSize() == size) {
+                results.add(item);
+            }
+        }
+        return results;
+    }
 }
