@@ -235,4 +235,55 @@ public class Main {
         }
         return input.equals("так");
     }
+
+    private static void printSubMenu(Scanner sc, List<Clothes> clothesArr) {
+        boolean isSubMenuRunning = true;
+        List<Clothes> results = new ArrayList<Clothes>();
+        while (isSubMenuRunning) {
+            System.out.println("\nПідменю програми (Оберіть одну з наступних дій):" +
+                    "\n1 - Пошук за брендом;" +
+                    "\n2 - Пошук за розміром;" +
+                    "\n3 - Пошук за діапазоном цін;" +
+                    "\n4 - Повернутися назад до головного меню програми.\n");
+            System.out.print("-> Введіть ваш вибір: ");
+            String choice = sc.nextLine().trim();
+            while (choice.trim().isEmpty()) {
+                System.out.print("\n[ПОМИЛКА] - Вибір не може бути порожнім!\n\nВведіть ваш вибір: ");
+                choice = sc.nextLine().trim();
+            }
+            switch (choice) {
+                case "1":
+                results.clear();
+                System.out.print("Введіть назву бренду, за яким плануєте шукати: ");
+                String brand = sc.nextLine().trim();
+                results = searchByBrand (clothesArr, brand);
+                printResult(results);
+            }
+        }
+    }
+
+    private static void printResult (List<Clothes> results) {
+        if (results.isEmpty()) {
+            System.out.println("\n[УВАГА] - Жоден об'єкт не відповідає заданим умовам пошуку!");
+        } else {
+            System.out.println("\nЗнайдено об'єктів: " + results.size());
+            int iter = 1;
+            for (Clothes item : results) {
+                System.out.println("\nРезультат №" + iter + ":");
+                System.out.println(item);
+                iter++;
+            }
+        }
+    }
+
+    private static List<Clothes> searchByBrand(List<Clothes> list, String brand) {
+        List<Clothes> result = new ArrayList<Clothes>();
+        for (Clothes item : list) {
+            if(item.getBrand().equalsIgnoreCase(brand)) {
+                result.add(item);
+            }
+        }
+        return result;
+    }
+
 }
