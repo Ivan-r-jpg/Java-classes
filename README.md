@@ -1,12 +1,16 @@
-# OOP in Java: Inheritance, Polymorphism, Collections, and JSON Persistence
+# OOP in Java: Inheritance, Polymorphism, Collections, Search, and JSON Persistence
 
-A modular Java Maven console application modeling a clothing inventory domain (`Clothes`). The project demonstrates core Object-Oriented Programming principles—encapsulation, inheritance, polymorphism—combined with `ArrayList` collections, a two-level interactive console menu, and JSON file persistence using **Gson**.
+A modular Java Maven console application modeling a clothing inventory domain (`Clothes`). The project demonstrates core Object-Oriented Programming principles—encapsulation, inheritance, polymorphism—combined with `ArrayList` collections, multi-criteria non-destructive search, a two-level interactive console menu, and JSON file persistence using **Gson**.
 
 ## Key Features
 * **5-Class Inheritance Hierarchy:** Base class `Clothes` extended by four specialized subclasses (`Pants`, `Shirts`, `Dress`, `Jacket`) alongside a `Size` enumeration (`XS`–`XXL`).
 * **Defensive Programming & Validation:** Dedicated setter validation with `IllegalArgumentException` checks, copy constructors, and overridden `toString()` / `equals(Object o)` methods across all classes.
 * **Polymorphic Collection:** All objects are stored in a single `List<Clothes>` (`ArrayList`) and processed polymorphically via base-class references.
-* **Two-Level Console Menu:** Interactive CLI with a dedicated creation submenu for all five classes, input error handling, and the ability to return to the main menu.
+* **Two-Level Console Menu:** Interactive CLI with a main menu (Search, Create, Display All, Exit), dedicated submenus for searching objects and creating instances of all five classes, input error handling, and the ability to return to the main menu.
+* **Collection Search:**
+  * Dedicated search submenu (`printSubMenu`) supporting three criteria: by **brand** (case-insensitive), by **size** (`Size` enum), and by **price range** (`min`–`max`).
+  * Implemented through standalone decomposed methods (`searchByBrand`, `searchBySize`, `searchByPriceRange`, `printResult`) using standard loops without `Stream API` or `var`.
+  * Preserves the original `ArrayList` intact (no sorting, deletion, or mutation during search) and validates user input (empty strings, invalid sizes, non-numeric or inverted price ranges).
 * **JSON File Persistence (`input.json`):**
   * Automatically loads saved objects from `input.json` on startup and persists the current collection on exit via `FileManager`.
   * Preserves exact subclass types during serialization and deserialization using a `"type"` discriminator field (`JsonParser`, `toJsonTree`, `fromJson`).
