@@ -23,9 +23,10 @@ public class Main {
         List<Clothes> clothesArr = FileManager.loadFromJson(FILE_NAME);
         while (isProgramRunning) {
             System.out.println("\nЛаскаво просимо у меню програми (Оберіть одну з наступних дій):" +
-                    "\n1 - Створити новий об'єкт;" +
-                    "\n2 - Вивести інформацію про всі об'єкти;" +
-                    "\n3 - Завершити роботу.\n");
+                    "\n1 - Пошук об’єкта;" +
+                    "\n2 - Створити новий об'єкт;" +
+                    "\n3 - Вивести інформацію про всі об'єкти;" +
+                    "\n4 - Завершити роботу.\n");
             System.out.print("-> Введіть ваш вибір: ");
             String choice = sc.nextLine().trim();
             while (choice.trim().isEmpty()) {
@@ -34,6 +35,9 @@ public class Main {
             }
             switch (choice) {
                 case "1":
+                    printSubMenu(sc, clothesArr);
+                    break;
+                case "2":
                     boolean isSubMenuRunning = true;
                     while (isSubMenuRunning) {
                         System.out.println("\nПідменю програми (Оберіть одну з наступних дій):" +
@@ -187,7 +191,7 @@ public class Main {
                         }
                     }
                     break;
-                case "2":
+                case "3":
                     if (clothesArr.isEmpty()) {
                         System.out.println("\n[ПОМИЛКА] - Не можна вивести всі об'єкти, адже ще не створено жодного!");
                     } else {
@@ -200,13 +204,13 @@ public class Main {
                         }
                     }
                     break;
-                case "3":
+                case "4":
                     FileManager.saveToJson(clothesArr, FILE_NAME);
                     System.out.println("\n[УВАГА] - Завершення роботи програми...");
                     isProgramRunning = false;
                     break;
                 default:
-                    System.out.println("\n[УВАГА] - Оберіть один із варіантів виконання програми! (1 або 2 або 3)");
+                    System.out.println("\n[УВАГА] - Оберіть один із варіантів виконання програми! (1 або 2 або 3 або 4)");
                     break;
             }
         }
@@ -238,7 +242,6 @@ public class Main {
 
     private static void printSubMenu(Scanner sc, List<Clothes> clothesArr) {
         boolean isSubMenuRunning = true;
-        List<Clothes> results = new ArrayList<Clothes>();
         while (isSubMenuRunning) {
             System.out.println("\nПідменю програми (Оберіть одну з наступних дій):" +
                     "\n1 - Пошук за брендом;" +
@@ -253,18 +256,45 @@ public class Main {
             }
             switch (choice) {
                 case "1":
-                results.clear();
-                System.out.print("Введіть назву бренду, за яким плануєте шукати речі: ");
+                System.out.print("\nВведіть назву бренду, за яким плануєте шукати речі: ");
                 String brand = sc.nextLine().trim();
-                results = searchByBrand (clothesArr, brand);
-                printResult(results);
+                while(brand.isEmpty()) {
+                    System.out.print("\n[УВАГА] - Ви ввели порожній рядок!\n\nВведіть ще раз назву бренду, за яким плануєте шукати речі: ");
+                    brand = sc.nextLine().trim();
+                }
+                printResult(searchByBrand (clothesArr, brand));
                 break;
                 case "2":
-                    results.clear();
-                    System.out.print("Введіть розмір одягу, за яким плануєте шукати речі (" + Arrays.toString(Size.values()) + "): ");
-                    Size size = Size.valueOf(sc.nextLine().trim().toUpperCase());
-                    results = searchBySize (clothesArr, size);
-                    printResult(results);
+                    try {
+                        System.out.print("\nВведіть розмір одягу (" + Arrays.toString(Size.values()) + "): ");
+                        Size size = Size.valueOf(sc.nextLine().trim().toUpperCase());
+                        printResult(searchBySize(clothesArr, size));
+                    } catch (IllegalArgumentException e) {
+                        System.out.println("\n[ПОМИЛКА] - Некоректний розмір! Оберіть значення зі списку.");
+                    }
+                    break;
+                case "3":
+                    try {
+                        System.out.print("\nВведіть мінімальну ціну ($): ");
+                        double minPrice = Double.parseDouble(sc.nextLine().trim());
+                        System.out.print("Введіть максимальну ціну ($): ");
+                        double maxPrice = Double.parseDouble(sc.nextLine().trim());
+                        if (minPrice < 0 || maxPrice < 0 || minPrice > maxPrice) {
+                            System.out.println("\n[ПОМИЛКА] - Некоректний діапазон цін!");
+                        } else {
+                            printResult(searchByPriceRange(clothesArr, minPrice, maxPrice));
+                        }
+                    } catch (NumberFormatException e) {
+                        System.out.println("\n[ПОМИЛКА] - Введено нечислове значення!");
+                    }
+                    break;
+                case "4":
+                    System.out.println("\n[ПОВІДОМЛЕННЯ] - Вихід у головне меню...");
+                    isSubMenuRunning = false;
+                    break;
+                default:
+                    System.out.println("\n[УВАГА] - Оберіть один із варіантів виконання програми!");
+                    break;
             }
         }
     }
@@ -273,7 +303,7 @@ public class Main {
         if (results.isEmpty()) {
             System.out.println("\n[УВАГА] - Жоден об'єкт не відповідає заданим умовам пошуку!");
         } else {
-            System.out.println("\nЗнайдено об'єктів: " + results.size());
+            System.out.println("\n[УСПІХ] - Знайдено об'єктів: " + results.size());
             int iter = 1;
             for (Clothes item : results) {
                 System.out.println("\nРезультат №" + iter + ":");
@@ -297,6 +327,16 @@ public class Main {
         List<Clothes> results = new ArrayList<Clothes>();
         for (Clothes item : list) {
             if (item.getSize() == size) {
+                results.add(item);
+            }
+        }
+        return results;
+    }
+
+    private static List<Clothes> searchByPriceRange(List<Clothes> list, double minPrice, double maxPrice) {
+        List<Clothes> results = new ArrayList<Clothes>();
+        for (Clothes item : list) {
+            if (item.getPrice() >= minPrice && item.getPrice() <= maxPrice) {
                 results.add(item);
             }
         }
