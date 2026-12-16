@@ -4,17 +4,32 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * Агрегатний клас Store.
+ * Містить приватні поля: назву, адрес магазину, одяг, кількість кожного типу одягу на складі.
+ * Містить сетери та гетери по всім полям.
+ * Містить порожній, конструктор з параметрами.
+ * Містить перевизначені методи: toString() та equals(Object o).
+ */
 public class Store {
     private String storeName;
     private String storeAddress;
     private ArrayList<Clothes> clothesArrayList;
     private ArrayList<Integer> quantities;
 
+    /**
+     * Порожній конструктор.
+     */
     public Store() {
         this.clothesArrayList = new ArrayList<Clothes>();
         this.quantities = new ArrayList<Integer>();
     }
 
+    /**
+     * Конструктор з параметрами.
+     * @param name назва магазину
+     * @param address адрес магазину
+     */
     public Store (String name, String address) {
         setStoreName(name);
         setStoreAddress(address);
@@ -22,6 +37,11 @@ public class Store {
         this.quantities = new ArrayList<Integer>();
     }
 
+    /**
+     * Сетер для встановлення значення назви магазину.
+     * @param name назва магазину
+     * @throws IllegalArgumentException Якщо передано null-значення або порожній рядок
+     */
     public void setStoreName(String name) {
         if (name == null || name.trim().isEmpty()) {
             throw new IllegalArgumentException("Поле storeName об'єкту Store має бути заповненим!");
@@ -29,10 +49,19 @@ public class Store {
         this.storeName = name;
     }
 
+    /**
+     * Гетер для отримання значення назви магазину.
+     * @return this.storeName
+     */
     public String getStoreName() {
         return storeName;
     }
 
+    /**
+     * Сетер для встановлення значення адреси магазину.
+     * @param address адреса магазину
+     * @throws IllegalArgumentException Якщо передано null-значення або порожній рядок
+     */
     public void setStoreAddress(String address) {
         if (address == null || address.trim().isEmpty()) {
             throw new IllegalArgumentException("Поле storeAddress об'єкту Store має бути заповненим!");
@@ -40,18 +69,36 @@ public class Store {
         this.storeAddress = address;
     }
 
+    /**
+     * Гетер для отримання значення адреси магазину.
+     * @return this.storeAddress
+     */
     public String getStoreAddress() {
         return storeAddress;
     }
 
+    /**
+     * Гетер для отримання списку одягу.
+     * @return копія списку одягу
+     */
     public List<Clothes> getClothesList() {
         return new ArrayList<Clothes>(this.clothesArrayList);
     }
 
+    /**
+     * Гетер для отримання кількості кожного виду одягу на магазині.
+     * @return копія списку кількостей одягу кожного типу на магазині
+     */
     public List<Integer> getQuantities() {
         return new ArrayList<Integer>(this.quantities);
     }
 
+    /**
+     * Метод, що необхідний для додавання одягу до колекції.
+     * @param cl об'єкт типу Clothes
+     * @param quantity к-сть даного одягу на складі
+     * @throws IllegalArgumentException Якщо передано порожній об'єкт або quantity менше нуля
+     */
     public void addNewClothes(Clothes cl, int quantity) {
         if (cl == null || quantity <= 0) {
             throw new IllegalArgumentException("Неможливо додати дану позицію, тому що передано неправильні параметри!");
@@ -69,6 +116,11 @@ public class Store {
         quantities.add(quantity);
     }
 
+    /**
+     * Метод для пошуку необхідного товару по бренду.
+     * @param brand бренд одягу
+     * @return results - масив зі знайденими об'єктами
+     */
     public List<Clothes> searchByBrand(String brand) {
         List<Clothes> results = new ArrayList<Clothes>();
         for (Clothes item : this.clothesArrayList) {
@@ -79,6 +131,11 @@ public class Store {
         return results;
     }
 
+    /**
+     * Метод для пошуку необхідного товару по розміру.
+     * @param size розмір одягу
+     * @return results - масив зі знайденими об'єктами
+     */
     public List<Clothes> searchBySize(Size size) {
         List<Clothes> results = new ArrayList<Clothes>();
         for (Clothes item : this.clothesArrayList) {
@@ -89,6 +146,12 @@ public class Store {
         return results;
     }
 
+    /**
+     * Метод для пошуку необхідного товару по ціновому діапазону.
+     * @param minPrice найменша ціна для пошуку
+     * @param maxPrice найбільша ціна для пошуку
+     * @return results - масив зі знайденими об'єктами
+     */
     public List<Clothes> searchByPriceRange(double minPrice, double maxPrice) {
         List<Clothes> results = new ArrayList<Clothes>();
         for (Clothes item : this.clothesArrayList) {
@@ -99,6 +162,11 @@ public class Store {
         return results;
     }
 
+    /**
+     * Перевизначений метод toString().
+     * Повертає опис всіх товарів, що знаходяться на магазині.
+     * @return String
+     */
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
@@ -119,6 +187,13 @@ public class Store {
         return sb.toString();
     }
 
+    /**
+     * Перевизначений метод equals(Object o).
+     * Містить параметр - об'єкт, з яким порівнюється об'єкт класу.
+     * Метод повертає true або false: true - якщо два об'єкти однакові, або false - якщо вони різні.
+     * @param o   the reference object with which to compare.
+     * @return true або false
+     */
     @Override
     public boolean equals(Object o) {
         if (this == o) {
