@@ -182,7 +182,6 @@ public class Clothes {
         Clothes clothes = (Clothes) o;
         return (this.price == clothes.price) && (Objects.equals(this.brand, clothes.brand))
                 && (Objects.equals(this.material, clothes.material))
-                && (Objects.equals(this.size, clothes.size))
-                && (this.quantity == clothes.quantity);
+                && (Objects.equals(this.size, clothes.size));
     }
 }
