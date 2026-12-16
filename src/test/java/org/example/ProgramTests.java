@@ -139,4 +139,127 @@ public class ProgramTests {
         assertTrue(list.get(3).toString().contains("Колір сукні: Червоний"));
         assertTrue(list.get(4).toString().contains("Тип куртки: Пуховик"));
     }
+
+    @Test
+    public void testStoreConstructorAndGetters() {
+        Store store = new Store("Galileo", "вул. Незалежності 2");
+
+        assertEquals("Galileo", store.getStoreName());
+        assertEquals("вул. Незалежності 2", store.getStoreAddress());
+        assertTrue(store.getClothesList().isEmpty());
+        assertTrue(store.getQuantities().isEmpty());
+    }
+
+    @Test
+    public void testStoreInvalidNameAndAddress() {
+        assertThrows(IllegalArgumentException.class, () -> new Store("", "Адреса"));
+        assertThrows(IllegalArgumentException.class, () -> new Store(null, "Адреса"));
+        assertThrows(IllegalArgumentException.class, () -> new Store("Galileo", "   "));
+        assertThrows(IllegalArgumentException.class, () -> new Store("Galileo", null));
+    }
+
+    @Test
+    public void testAddNewClothesUniqueItems() {
+        Store store = new Store("Galileo", "вул. Незалежності 2");
+        Clothes item1 = new Clothes("Nike", "Бавовна", Size.M, 85.0, 5);
+        Clothes item2 = new Clothes("Adidas", "Поліестер", Size.L, 95.0, 3);
+
+        store.addNewClothes(item1, 5);
+        store.addNewClothes(item2, 3);
+
+        assertEquals(2, store.getClothesList().size());
+        assertEquals(2, store.getQuantities().size());
+        assertEquals(5, store.getQuantities().get(0));
+        assertEquals(3, store.getQuantities().get(1));
+    }
+
+    @Test
+    public void testAddNewClothesDuplicateUpdatesQuantity() {
+        Store store = new Store("Galileo", "вул. Незалежності 2");
+        Clothes item1 = new Clothes("Nike", "Бавовна", Size.M, 85.0, 5);
+        Clothes duplicate = new Clothes("Nike", "Бавовна", Size.M, 85.0, 4);
+
+        store.addNewClothes(item1, 5);
+        store.addNewClothes(duplicate, 4);
+
+        assertEquals(1, store.getClothesList().size());
+        assertEquals(9, store.getQuantities().get(0));
+        assertEquals(9, store.getClothesList().get(0).getQuantity());
+    }
+
+    @Test
+    public void testAddNewClothesInvalidParams() {
+        Store store = new Store("Galileo", "вул. Незалежності 2");
+        Clothes item = new Clothes("Nike", "Бавовна", Size.M, 85.0, 5);
+
+        assertThrows(IllegalArgumentException.class, () -> store.addNewClothes(null, 5));
+        assertThrows(IllegalArgumentException.class, () -> store.addNewClothes(item, 0));
+        assertThrows(IllegalArgumentException.class, () -> store.addNewClothes(item, -3));
+    }
+
+    @Test
+    public void testSearchByBrand() {
+        Store store = new Store("Galileo", "вул. Незалежності 2");
+        store.addNewClothes(new Clothes("Nike", "Бавовна", Size.M, 85.0, 5), 5);
+        store.addNewClothes(new Clothes("Zara", "Льон", Size.S, 70.0, 3), 3);
+
+        List<Clothes> found = store.searchByBrand("nike");
+        assertEquals(1, found.size());
+        assertEquals("Nike", found.get(0).getBrand());
+
+        List<Clothes> notFound = store.searchByBrand("Puma");
+        assertTrue(notFound.isEmpty());
+    }
+
+    @Test
+    public void testSearchBySize() {
+        Store store = new Store("Galileo", "вул. Незалежності 2");
+        store.addNewClothes(new Clothes("Nike", "Бавовна", Size.M, 85.0, 5), 5);
+        store.addNewClothes(new Clothes("Zara", "Льон", Size.S, 70.0, 3), 3);
+        store.addNewClothes(new Clothes("Mango", "Шовк", Size.S, 240.0, 2), 2);
+
+        List<Clothes> foundS = store.searchBySize(Size.S);
+        assertEquals(2, foundS.size());
+
+        List<Clothes> foundXL = store.searchBySize(Size.XL);
+        assertTrue(foundXL.isEmpty());
+    }
+
+    @Test
+    public void testSearchByPriceRange() {
+        Store store = new Store("Galileo", "вул. Незалежності 2");
+        store.addNewClothes(new Clothes("Zara", "Льон", Size.S, 70.0, 3), 3);
+        store.addNewClothes(new Clothes("Nike", "Бавовна", Size.M, 100.0, 5), 5);
+        store.addNewClothes(new Clothes("Mango", "Шовк", Size.S, 240.0, 2), 2);
+
+        List<Clothes> found = store.searchByPriceRange(70.0, 100.0);
+        assertEquals(2, found.size());
+
+        List<Clothes> notFound = store.searchByPriceRange(300.0, 500.0);
+        assertTrue(notFound.isEmpty());
+    }
+
+    @Test
+    public void testGetClothesListReturnsDefensiveCopy() {
+        Store store = new Store("Galileo", "вул. Незалежності 2");
+        store.addNewClothes(new Clothes("Nike", "Бавовна", Size.M, 85.0, 5), 5);
+
+        List<Clothes> copy = store.getClothesList();
+        copy.clear();
+
+        assertEquals(1, store.getClothesList().size());
+    }
+
+    @Test
+    public void testStoreEquals() {
+        Store store1 = new Store("Galileo", "вул. Незалежності 2");
+        Store store2 = new Store("Galileo", "вул. Незалежності 2");
+        Clothes item1 = new Clothes("Nike", "Бавовна", Size.M, 85.0, 5);
+        Clothes item2 = new Clothes("Nike", "Бавовна", Size.M, 85.0, 5);
+
+        store1.addNewClothes(item1, 5);
+        store2.addNewClothes(item2, 5);
+
+        assertEquals(store1, store2);
+    }
 }
