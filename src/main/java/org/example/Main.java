@@ -1,6 +1,5 @@
 package org.example;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
@@ -20,7 +19,11 @@ public class Main {
         boolean status = false;
         boolean isProgramRunning = true;
         final String FILE_NAME = "input.json";
+        Store store = new Store("Galileo", "Україна, Сумська область, м. Охтирка, вул. Незалежності 2");
         List<Clothes> clothesArr = FileManager.loadFromJson(FILE_NAME);
+        for(Clothes item : clothesArr) {
+            store.addNewClothes(item, item.getQuantity());
+        }
         while (isProgramRunning) {
             System.out.println("\nЛаскаво просимо у меню програми (Оберіть одну з наступних дій):" +
                     "\n1 - Пошук об’єкта;" +
@@ -35,7 +38,7 @@ public class Main {
             }
             switch (choice) {
                 case "1":
-                    printSubMenu(sc, clothesArr);
+                    printSubMenu(sc, store);
                     break;
                 case "2":
                     boolean isSubMenuRunning = true;
@@ -55,13 +58,13 @@ public class Main {
                         }
                         switch (choice) {
                             case "1":
-                                System.out.println("\nОдяг під номером " + (clothesArr.size() + 1) + ":");
+                                System.out.println("\nОдяг під номером " + (store.getClothesList().size() + 1) + ":");
                                 status = false; // Змінна-флаг для керування циклом while
                                 while (!status) {
                                     try {
                                         Clothes base = readBaseClothes(sc);
 
-                                        clothesArr.add(base);
+                                        store.addNewClothes(base, base.getQuantity());
                                         System.out.println("\n[УВАГА] - Об'єкт класу Clothes успішно створено!");
                                         status = true;
                                     } catch (NullPointerException e) {
@@ -74,7 +77,7 @@ public class Main {
                                 }
                                 break;
                             case "2":
-                                System.out.println("\nОдяг під номером " + (clothesArr.size() + 1) + ":");
+                                System.out.println("\nОдяг під номером " + (store.getClothesList().size() + 1) + ":");
                                 status = false; // Змінна-флаг для керування циклом while
                                 while (!status) {
                                     try {
@@ -84,8 +87,8 @@ public class Main {
                                         System.out.print("Вкажіть крій штанів (наприклад, slim, regular, wide): ");
                                         String fit = sc.nextLine();
 
-                                        clothesArr.add(new Pants(base.getBrand(), base.getMaterial(), base.getSize(), base.getPrice(), base.getQuantity(),
-                                                length, fit));
+                                        store.addNewClothes(new Pants(base.getBrand(), base.getMaterial(), base.getSize(), base.getPrice(), base.getQuantity(),
+                                                length, fit), base.getQuantity());
                                         System.out.println("\n[УВАГА] - Об'єкт класу Pants успішно створено!");
                                         status = true;
                                     } catch (NullPointerException e) {
@@ -98,7 +101,7 @@ public class Main {
                                 }
                                 break;
                             case "3":
-                                System.out.println("\nОдяг під номером " + (clothesArr.size() + 1) + ":");
+                                System.out.println("\nОдяг під номером " + (store.getClothesList().size() + 1) + ":");
                                 status = false; // Змінна-флаг для керування циклом while
                                 while (!status) {
                                     try {
@@ -108,8 +111,8 @@ public class Main {
                                         System.out.print("Чи є комір? (так / ні): ");
                                         boolean hasCollar = readYesNo(sc);
 
-                                        clothesArr.add(new Shirts(base.getBrand(), base.getMaterial(), base.getSize(), base.getPrice(), base.getQuantity(),
-                                                sleeveType, hasCollar));
+                                        store.addNewClothes(new Shirts(base.getBrand(), base.getMaterial(), base.getSize(), base.getPrice(), base.getQuantity(),
+                                                sleeveType, hasCollar), base.getQuantity());
                                         System.out.println("\n[УВАГА] - Об'єкт класу Shirts успішно створено!");
                                         status = true;
                                     } catch (NullPointerException e) {
@@ -122,7 +125,7 @@ public class Main {
                                 }
                                 break;
                             case "4":
-                                System.out.println("\nОдяг під номером " + (clothesArr.size() + 1) + ":");
+                                System.out.println("\nОдяг під номером " + (store.getClothesList().size() + 1) + ":");
                                 status = false;
                                 while (!status) {
                                     try {
@@ -137,11 +140,11 @@ public class Main {
                                         System.out.print("Вкажіть обхват грудей (см): ");
                                         double chestCircumference = Double.parseDouble(sc.nextLine());
 
-                                        clothesArr.add(new Dress(
+                                        store.addNewClothes(new Dress(
                                                 base.getBrand(), base.getMaterial(), base.getSize(),
                                                 base.getPrice(), base.getQuantity(),
                                                 waistCircumference, dressColor, hipCircumference, chestCircumference
-                                        ));
+                                        ), base.getQuantity());
                                         System.out.println("\n[УВАГА] - Об'єкт класу Dress успішно створено!");
                                         status = true;
                                     } catch (NullPointerException e) {
@@ -154,7 +157,7 @@ public class Main {
                                 }
                                 break;
                             case "5":
-                                System.out.println("\nОдяг під номером " + (clothesArr.size() + 1) + ":");
+                                System.out.println("\nОдяг під номером " + (store.getClothesList().size() + 1) + ":");
                                 status = false;
                                 while (!status) {
                                     try {
@@ -165,11 +168,11 @@ public class Main {
                                         System.out.print("Чи є манжет? (так / ні): ");
                                         boolean hasCuff = readYesNo(sc);
 
-                                        clothesArr.add(new Jacket(
+                                        store.addNewClothes(new Jacket(
                                                 base.getBrand(), base.getMaterial(), base.getSize(),
                                                 base.getPrice(), base.getQuantity(),
                                                 jacketType, hasCuff
-                                        ));
+                                        ), base.getQuantity());
                                         System.out.println("\n[УВАГА] - Об'єкт класу Jacket успішно створено!");
                                         status = true;
                                     } catch (NullPointerException e) {
@@ -192,20 +195,10 @@ public class Main {
                     }
                     break;
                 case "3":
-                    if (clothesArr.isEmpty()) {
-                        System.out.println("\n[ПОМИЛКА] - Не можна вивести всі об'єкти, адже ще не створено жодного!");
-                    } else {
-                        int iter = 1; // Змінна для підрахунку номера поточної ітерації виведення результатів
-                        System.out.println("\nСписок створених об'єктів:");
-                        for (Clothes cl : clothesArr) {
-                            System.out.println("\nОдяг №" + iter + ":");
-                            System.out.println(cl);
-                            iter++;
-                        }
-                    }
+                    System.out.println(store);
                     break;
                 case "4":
-                    FileManager.saveToJson(clothesArr, FILE_NAME);
+                    FileManager.saveToJson(store.getClothesList(), FILE_NAME);
                     System.out.println("\n[УВАГА] - Завершення роботи програми...");
                     isProgramRunning = false;
                     break;
@@ -240,7 +233,7 @@ public class Main {
         return input.equals("так");
     }
 
-    private static void printSubMenu(Scanner sc, List<Clothes> clothesArr) {
+    private static void printSubMenu(Scanner sc, Store store) {
         boolean isSubMenuRunning = true;
         while (isSubMenuRunning) {
             System.out.println("\nПідменю програми (Оберіть одну з наступних дій):" +
@@ -262,13 +255,13 @@ public class Main {
                     System.out.print("\n[УВАГА] - Ви ввели порожній рядок!\n\nВведіть ще раз назву бренду, за яким плануєте шукати речі: ");
                     brand = sc.nextLine().trim();
                 }
-                printResult(searchByBrand (clothesArr, brand));
+                printResult(store.searchByBrand(brand));
                 break;
                 case "2":
                     try {
                         System.out.print("\nВведіть розмір одягу (" + Arrays.toString(Size.values()) + "): ");
                         Size size = Size.valueOf(sc.nextLine().trim().toUpperCase());
-                        printResult(searchBySize(clothesArr, size));
+                        printResult(store.searchBySize(size));
                     } catch (IllegalArgumentException e) {
                         System.out.println("\n[ПОМИЛКА] - Некоректний розмір! Оберіть значення зі списку.");
                     }
@@ -282,7 +275,7 @@ public class Main {
                         if (minPrice < 0 || maxPrice < 0 || minPrice > maxPrice) {
                             System.out.println("\n[ПОМИЛКА] - Некоректний діапазон цін!");
                         } else {
-                            printResult(searchByPriceRange(clothesArr, minPrice, maxPrice));
+                            printResult(store.searchByPriceRange(minPrice, maxPrice));
                         }
                     } catch (NumberFormatException e) {
                         System.out.println("\n[ПОМИЛКА] - Введено нечислове значення!");
@@ -311,35 +304,5 @@ public class Main {
                 iter++;
             }
         }
-    }
-
-    private static List<Clothes> searchByBrand(List<Clothes> list, String brand) {
-        List<Clothes> results = new ArrayList<Clothes>();
-        for (Clothes item : list) {
-            if(item.getBrand().equalsIgnoreCase(brand)) {
-                results.add(item);
-            }
-        }
-        return results;
-    }
-
-    private static List<Clothes> searchBySize(List<Clothes> list, Size size) {
-        List<Clothes> results = new ArrayList<Clothes>();
-        for (Clothes item : list) {
-            if (item.getSize() == size) {
-                results.add(item);
-            }
-        }
-        return results;
-    }
-
-    private static List<Clothes> searchByPriceRange(List<Clothes> list, double minPrice, double maxPrice) {
-        List<Clothes> results = new ArrayList<Clothes>();
-        for (Clothes item : list) {
-            if (item.getPrice() >= minPrice && item.getPrice() <= maxPrice) {
-                results.add(item);
-            }
-        }
-        return results;
     }
 }
