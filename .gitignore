@@ -43,3 +43,4 @@ build/
 /out/
 
 /src/main/resources/META-INF/
+/db.properties
