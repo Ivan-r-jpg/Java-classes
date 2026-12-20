@@ -272,14 +272,14 @@ public class Main {
             }
             switch (choice) {
                 case "1":
-                System.out.print("\nВведіть назву бренду, за яким плануєте шукати речі: ");
-                String brand = sc.nextLine().trim();
-                while(brand.isEmpty()) {
-                    System.out.print("\n[УВАГА] - Ви ввели порожній рядок!\n\nВведіть ще раз назву бренду, за яким плануєте шукати речі: ");
-                    brand = sc.nextLine().trim();
-                }
-                printResult(store.searchByBrand(brand));
-                break;
+                    System.out.print("\nВведіть назву бренду, за яким плануєте шукати речі: ");
+                    String brand = sc.nextLine().trim();
+                    while(brand.isEmpty()) {
+                        System.out.print("\n[УВАГА] - Ви ввели порожній рядок!\n\nВведіть ще раз назву бренду, за яким плануєте шукати речі: ");
+                        brand = sc.nextLine().trim();
+                    }
+                    printResult(store.searchByBrand(brand));
+                    break;
                 case "2":
                     try {
                         System.out.print("\nВведіть розмір одягу (" + Arrays.toString(Size.values()) + "): ");
