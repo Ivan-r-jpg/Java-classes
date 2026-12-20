@@ -15,12 +15,18 @@ public class Main {
      * @param args
      */
     public static void main(String[] args) {
+        if(args.length == 0) {
+            System.out.println("\n[ПОМИЛКА] - Не вказано шлях до конфігураційного файлу БД!");
+            return;
+        }
+        DatabaseManager dbManager = new DatabaseManager(args[0]);
         Scanner sc = new Scanner(System.in);
         boolean status = false;
         boolean isProgramRunning = true;
         final String FILE_NAME = "input.json";
         Store store = new Store("Galileo", "Україна, Сумська область, м. Охтирка, вул. Незалежності 2");
         List<Clothes> clothesArr = FileManager.loadFromJson(FILE_NAME);
+        dbManager.seedIfEmpty(clothesArr);
         for(Clothes item : clothesArr) {
             store.addNewClothes(item, item.getQuantity());
         }
@@ -65,6 +71,7 @@ public class Main {
                                         Clothes base = readBaseClothes(sc);
 
                                         store.addNewClothes(base, base.getQuantity());
+                                        dbManager.insertClothes(base);
                                         System.out.println("\n[УВАГА] - Об'єкт класу Clothes успішно створено!");
                                         status = true;
                                     } catch (NullPointerException e) {
@@ -87,8 +94,10 @@ public class Main {
                                         System.out.print("Вкажіть крій штанів (наприклад, slim, regular, wide): ");
                                         String fit = sc.nextLine();
 
-                                        store.addNewClothes(new Pants(base.getBrand(), base.getMaterial(), base.getSize(), base.getPrice(), base.getQuantity(),
-                                                length, fit), base.getQuantity());
+                                        Pants newPants = new Pants(base.getBrand(), base.getMaterial(), base.getSize(), base.getPrice(), base.getQuantity(),
+                                                length, fit);
+                                        store.addNewClothes(newPants, base.getQuantity());
+                                        dbManager.insertClothes(newPants);
                                         System.out.println("\n[УВАГА] - Об'єкт класу Pants успішно створено!");
                                         status = true;
                                     } catch (NullPointerException e) {
@@ -111,8 +120,10 @@ public class Main {
                                         System.out.print("Чи є комір? (так / ні): ");
                                         boolean hasCollar = readYesNo(sc);
 
-                                        store.addNewClothes(new Shirts(base.getBrand(), base.getMaterial(), base.getSize(), base.getPrice(), base.getQuantity(),
-                                                sleeveType, hasCollar), base.getQuantity());
+                                        Shirts newShirts = new Shirts(base.getBrand(), base.getMaterial(), base.getSize(), base.getPrice(), base.getQuantity(),
+                                                sleeveType, hasCollar);
+                                        store.addNewClothes(newShirts, base.getQuantity());
+                                        dbManager.insertClothes(newShirts);
                                         System.out.println("\n[УВАГА] - Об'єкт класу Shirts успішно створено!");
                                         status = true;
                                     } catch (NullPointerException e) {
@@ -140,11 +151,13 @@ public class Main {
                                         System.out.print("Вкажіть обхват грудей (см): ");
                                         double chestCircumference = Double.parseDouble(sc.nextLine());
 
-                                        store.addNewClothes(new Dress(
+                                        Dress newDress = new Dress(
                                                 base.getBrand(), base.getMaterial(), base.getSize(),
                                                 base.getPrice(), base.getQuantity(),
                                                 waistCircumference, dressColor, hipCircumference, chestCircumference
-                                        ), base.getQuantity());
+                                        );
+                                        store.addNewClothes(newDress, base.getQuantity());
+                                        dbManager.insertClothes(newDress);
                                         System.out.println("\n[УВАГА] - Об'єкт класу Dress успішно створено!");
                                         status = true;
                                     } catch (NullPointerException e) {
@@ -168,11 +181,14 @@ public class Main {
                                         System.out.print("Чи є манжет? (так / ні): ");
                                         boolean hasCuff = readYesNo(sc);
 
-                                        store.addNewClothes(new Jacket(
+                                        Jacket newJacket = new Jacket(
                                                 base.getBrand(), base.getMaterial(), base.getSize(),
                                                 base.getPrice(), base.getQuantity(),
                                                 jacketType, hasCuff
-                                        ), base.getQuantity());
+                                        );
+
+                                        store.addNewClothes(newJacket, base.getQuantity());
+                                        dbManager.insertClothes(newJacket);
                                         System.out.println("\n[УВАГА] - Об'єкт класу Jacket успішно створено!");
                                         status = true;
                                     } catch (NullPointerException e) {
