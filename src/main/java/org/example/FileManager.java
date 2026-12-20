@@ -110,8 +110,6 @@ public class FileManager {
      */
     private static Clothes parseAndValidate(JsonObject obj, String type) {
         switch (type) {
-            case "Clothes":
-                return new Clothes(GSON.fromJson(obj, Clothes.class));
             case "Pants":
                 return new Pants(GSON.fromJson(obj, Pants.class));
             case "Shirts":
