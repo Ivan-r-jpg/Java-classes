@@ -2,46 +2,48 @@ package org.example;
 
 import org.junit.jupiter.api.Test;
 
+import java.lang.reflect.Modifier;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class ProgramTests {
 
     @Test
-    public void setterExceptionTest(){
-        Clothes clothes = new Clothes();
-        assertThrows(IllegalArgumentException.class, () -> {clothes.setBrand(null);});
+    public void testClothesIsAbstract() {
+        assertTrue(Modifier.isAbstract(Clothes.class.getModifiers()));
+    }
+
+    @Test
+    public void setterExceptionTest() {
+        Clothes clothes = new Pants("Nike", "Бавовна", Size.M, 100, 5, 100, "regular");
+        assertThrows(IllegalArgumentException.class, () -> clothes.setBrand(null));
     }
 
     @Test
     public void constructorExceptionTest() {
-        IllegalArgumentException exMaterial = assertThrows(IllegalArgumentException.class, () -> {
-            new Clothes("Zoho", null, null, -2, -10);
-        });
+        IllegalArgumentException exMaterial = assertThrows(IllegalArgumentException.class, () ->
+                new Pants("Zoho", null, null, -2, -10, 100, "regular"));
         assertEquals("Поле material має бути заповненим!", exMaterial.getMessage());
 
-        IllegalArgumentException exSize = assertThrows(IllegalArgumentException.class, () -> {
-            new Clothes("Zoho", "Синтетика", null, -2, -10);
-        });
+        IllegalArgumentException exSize = assertThrows(IllegalArgumentException.class, () ->
+                new Pants("Zoho", "Синтетика", null, -2, -10, 100, "regular"));
         assertEquals("Поле size має бути заповненим!", exSize.getMessage());
 
-        IllegalArgumentException exPrice = assertThrows(IllegalArgumentException.class, () -> {
-            new Clothes("Zoho", "Синтетика", Size.S, -2, -10);
-        });
+        IllegalArgumentException exPrice = assertThrows(IllegalArgumentException.class, () ->
+                new Pants("Zoho", "Синтетика", Size.S, -2, -10, 100, "regular"));
         assertEquals("Ціна не може бути менше нуля!", exPrice.getMessage());
 
-        IllegalArgumentException exQuantity = assertThrows(IllegalArgumentException.class, () -> {
-            new Clothes("Zoho", "Синтетика", Size.S, 25, -10);
-        });
+        IllegalArgumentException exQuantity = assertThrows(IllegalArgumentException.class, () ->
+                new Pants("Zoho", "Синтетика", Size.S, 25, -10, 100, "regular"));
         assertEquals("Кількість товару не може бути менше нуля!", exQuantity.getMessage());
     }
 
     @Test
-    public void constructorTest(){
-        Clothes clothes = new Clothes("Nike", "Шовк", Size.M, 100, 10);
+    public void constructorTest() {
+        Clothes clothes = new Pants("Nike", "Шовк", Size.M, 100, 10, 102, "regular");
         assertEquals("Nike", clothes.getBrand());
         assertEquals("Шовк", clothes.getMaterial());
         assertEquals(Size.M, clothes.getSize());
@@ -50,18 +52,18 @@ public class ProgramTests {
     }
 
     @Test
-    public void objectsTest(){
-        Clothes clothes1 = new Clothes("Zara", "Конопля", Size.S, 95, 0);
-        Clothes clothes2 = new Clothes("Zara", "Конопля", Size.S, 95, 0);
+    public void objectsTest() {
+        Clothes clothes1 = new Shirts("Zara", "Конопля", Size.S, 95, 0, "Довгий", true);
+        Clothes clothes2 = new Shirts("Zara", "Конопля", Size.S, 95, 0, "Довгий", true);
         assertEquals(clothes1, clothes2);
-        Clothes clothes3 = new Clothes("Adidas", "Льон", Size.S, 95, 0);
+        Clothes clothes3 = new Shirts("Adidas", "Льон", Size.S, 95, 0, "Довгий", true);
         assertNotEquals(clothes3, clothes1);
     }
 
     @Test
-    public void copyTest(){
-        Clothes someClothes = new Clothes("Nike", "Бавовна", Size.M, 100, 5);
-        Clothes newClothes = new Clothes(someClothes);
+    public void copyTest() {
+        Pants someClothes = new Pants("Nike", "Бавовна", Size.M, 100, 5, 105, "slim");
+        Pants newClothes = new Pants(someClothes);
 
         assertEquals(someClothes, newClothes);
         assertNotSame(someClothes, newClothes);
@@ -124,20 +126,19 @@ public class ProgramTests {
     @Test
     public void polymorphismTest() {
         List<Clothes> list = new ArrayList<>();
-        list.add(new Clothes("Nike", "Бавовна", Size.M, 50, 10));
         list.add(new Pants("Levi's", "Джинс", Size.L, 120, 5, 105, "slim"));
         list.add(new Shirts("Zara", "Льон", Size.S, 70, 3, "Короткий", false));
 
-        assertEquals(3, list.size());
-        assertTrue(list.get(1).toString().contains("Довжина штанів: 105.0"));
-        assertTrue(list.get(2).toString().contains("Тип рукава: Короткий"));
+        assertEquals(2, list.size());
+        assertTrue(list.get(0).toString().contains("Довжина штанів: 105.0"));
+        assertTrue(list.get(1).toString().contains("Тип рукава: Короткий"));
 
         list.add(new Dress("Gucci", "Шовк", Size.S, 300, 2, 65.0, "Червоний", 92.0, 88.0));
         list.add(new Jacket("The North Face", "Нейлон", Size.XL, 250, 4, "Пуховик", true));
 
-        assertEquals(5, list.size());
-        assertTrue(list.get(3).toString().contains("Колір сукні: Червоний"));
-        assertTrue(list.get(4).toString().contains("Тип куртки: Пуховик"));
+        assertEquals(4, list.size());
+        assertTrue(list.get(2).toString().contains("Колір сукні: Червоний"));
+        assertTrue(list.get(3).toString().contains("Тип куртки: Пуховик"));
     }
 
     @Test
@@ -161,8 +162,8 @@ public class ProgramTests {
     @Test
     public void testAddNewClothesUniqueItems() {
         Store store = new Store("Galileo", "вул. Незалежності 2");
-        Clothes item1 = new Clothes("Nike", "Бавовна", Size.M, 85.0, 5);
-        Clothes item2 = new Clothes("Adidas", "Поліестер", Size.L, 95.0, 3);
+        Clothes item1 = new Pants("Nike", "Бавовна", Size.M, 85.0, 5, 102, "slim");
+        Clothes item2 = new Shirts("Adidas", "Поліестер", Size.L, 95.0, 3, "Короткий", false);
 
         store.addNewClothes(item1, 5);
         store.addNewClothes(item2, 3);
@@ -176,8 +177,8 @@ public class ProgramTests {
     @Test
     public void testAddNewClothesDuplicateUpdatesQuantity() {
         Store store = new Store("Galileo", "вул. Незалежності 2");
-        Clothes item1 = new Clothes("Nike", "Бавовна", Size.M, 85.0, 5);
-        Clothes duplicate = new Clothes("Nike", "Бавовна", Size.M, 85.0, 4);
+        Clothes item1 = new Pants("Nike", "Бавовна", Size.M, 85.0, 5, 102, "slim");
+        Clothes duplicate = new Pants("Nike", "Бавовна", Size.M, 85.0, 4, 102, "slim");
 
         store.addNewClothes(item1, 5);
         store.addNewClothes(duplicate, 4);
@@ -190,7 +191,7 @@ public class ProgramTests {
     @Test
     public void testAddNewClothesInvalidParams() {
         Store store = new Store("Galileo", "вул. Незалежності 2");
-        Clothes item = new Clothes("Nike", "Бавовна", Size.M, 85.0, 5);
+        Clothes item = new Pants("Nike", "Бавовна", Size.M, 85.0, 5, 102, "slim");
 
         assertThrows(IllegalArgumentException.class, () -> store.addNewClothes(null, 5));
         assertThrows(IllegalArgumentException.class, () -> store.addNewClothes(item, 0));
@@ -200,8 +201,8 @@ public class ProgramTests {
     @Test
     public void testSearchByBrand() {
         Store store = new Store("Galileo", "вул. Незалежності 2");
-        store.addNewClothes(new Clothes("Nike", "Бавовна", Size.M, 85.0, 5), 5);
-        store.addNewClothes(new Clothes("Zara", "Льон", Size.S, 70.0, 3), 3);
+        store.addNewClothes(new Pants("Nike", "Бавовна", Size.M, 85.0, 5, 102, "slim"), 5);
+        store.addNewClothes(new Shirts("Zara", "Льон", Size.S, 70.0, 3, "Довгий", true), 3);
 
         List<Clothes> found = store.searchByBrand("nike");
         assertEquals(1, found.size());
@@ -214,9 +215,9 @@ public class ProgramTests {
     @Test
     public void testSearchBySize() {
         Store store = new Store("Galileo", "вул. Незалежності 2");
-        store.addNewClothes(new Clothes("Nike", "Бавовна", Size.M, 85.0, 5), 5);
-        store.addNewClothes(new Clothes("Zara", "Льон", Size.S, 70.0, 3), 3);
-        store.addNewClothes(new Clothes("Mango", "Шовк", Size.S, 240.0, 2), 2);
+        store.addNewClothes(new Pants("Nike", "Бавовна", Size.M, 85.0, 5, 102, "slim"), 5);
+        store.addNewClothes(new Shirts("Zara", "Льон", Size.S, 70.0, 3, "Довгий", true), 3);
+        store.addNewClothes(new Dress("Mango", "Шовк", Size.S, 240.0, 2, 65, "Синій", 90, 86), 2);
 
         List<Clothes> foundS = store.searchBySize(Size.S);
         assertEquals(2, foundS.size());
@@ -228,9 +229,9 @@ public class ProgramTests {
     @Test
     public void testSearchByPriceRange() {
         Store store = new Store("Galileo", "вул. Незалежності 2");
-        store.addNewClothes(new Clothes("Zara", "Льон", Size.S, 70.0, 3), 3);
-        store.addNewClothes(new Clothes("Nike", "Бавовна", Size.M, 100.0, 5), 5);
-        store.addNewClothes(new Clothes("Mango", "Шовк", Size.S, 240.0, 2), 2);
+        store.addNewClothes(new Shirts("Zara", "Льон", Size.S, 70.0, 3, "Довгий", true), 3);
+        store.addNewClothes(new Pants("Nike", "Бавовна", Size.M, 100.0, 5, 102, "slim"), 5);
+        store.addNewClothes(new Dress("Mango", "Шовк", Size.S, 240.0, 2, 65, "Синій", 90, 86), 2);
 
         List<Clothes> found = store.searchByPriceRange(70.0, 100.0);
         assertEquals(2, found.size());
@@ -242,7 +243,7 @@ public class ProgramTests {
     @Test
     public void testGetClothesListReturnsDefensiveCopy() {
         Store store = new Store("Galileo", "вул. Незалежності 2");
-        store.addNewClothes(new Clothes("Nike", "Бавовна", Size.M, 85.0, 5), 5);
+        store.addNewClothes(new Pants("Nike", "Бавовна", Size.M, 85.0, 5, 102, "slim"), 5);
 
         List<Clothes> copy = store.getClothesList();
         copy.clear();
@@ -254,12 +255,79 @@ public class ProgramTests {
     public void testStoreEquals() {
         Store store1 = new Store("Galileo", "вул. Незалежності 2");
         Store store2 = new Store("Galileo", "вул. Незалежності 2");
-        Clothes item1 = new Clothes("Nike", "Бавовна", Size.M, 85.0, 5);
-        Clothes item2 = new Clothes("Nike", "Бавовна", Size.M, 85.0, 5);
+        Clothes item1 = new Pants("Nike", "Бавовна", Size.M, 85.0, 5, 102, "slim");
+        Clothes item2 = new Pants("Nike", "Бавовна", Size.M, 85.0, 5, 102, "slim");
 
         store1.addNewClothes(item1, 5);
         store2.addNewClothes(item2, 5);
 
         assertEquals(store1, store2);
+    }
+
+    @Test
+    public void testCompareToNullThrowsException() {
+        Clothes item = new Pants("Nike", "Бавовна", Size.M, 85.0, 5, 102, "slim");
+        assertThrows(NullPointerException.class, () -> item.compareTo(null));
+    }
+
+    @Test
+    public void testCompareToAllCriteria() {
+        Clothes adidas = new Pants("Adidas", "Бавовна", Size.M, 100.0, 3, 100, "regular");
+        Clothes nikeCheap = new Shirts("nike", "Бавовна", Size.S, 80.0, 2, "Короткий", false);
+        Clothes nikeExpensiveS = new Shirts("Nike", "Бавовна", Size.S, 120.0, 2, "Довгий", true);
+        Clothes nikeExpensiveL = new Jacket("Nike", "Бавовна", Size.L, 120.0, 2, "Вітровка", true);
+        Clothes nikeExpensiveLSilk = new Jacket("Nike", "Шовк", Size.L, 120.0, 2, "Вітровка", true);
+        Clothes nikeSame = new Jacket("NIKE", "шовк", Size.L, 120.0, 1, "Парка", false);
+
+        assertTrue(adidas.compareTo(nikeCheap) < 0);
+        assertTrue(nikeCheap.compareTo(adidas) > 0);
+        assertTrue(nikeCheap.compareTo(nikeExpensiveS) < 0);
+        assertTrue(nikeExpensiveS.compareTo(nikeExpensiveL) < 0);
+        assertTrue(nikeExpensiveL.compareTo(nikeExpensiveLSilk) < 0);
+        assertEquals(0, nikeExpensiveLSilk.compareTo(nikeSame));
+    }
+
+    @Test
+    public void testSortEmptyList() {
+        List<Clothes> emptyList = new ArrayList<>();
+        Collections.sort(emptyList);
+        assertTrue(emptyList.isEmpty());
+    }
+
+    @Test
+    public void testSortSingleElementList() {
+        List<Clothes> singleList = new ArrayList<>();
+        Clothes jacket = new Jacket("Zara", "Нейлон", Size.M, 150.0, 2, "Пуховик", true);
+        singleList.add(jacket);
+
+        Collections.sort(singleList);
+
+        assertEquals(1, singleList.size());
+        assertEquals(jacket, singleList.get(0));
+    }
+
+    @Test
+    public void testSortMultipleElements() {
+        Store store = new Store("Galileo", "вул. Незалежності 2");
+        Clothes zara = new Shirts("Zara", "Льон", Size.S, 70.0, 3, "Короткий", false);
+        Clothes nikeExpensive = new Pants("Nike", "Джинс", Size.L, 120.0, 4, 105, "regular");
+        Clothes adidas = new Jacket("Adidas", "Нейлон", Size.XL, 200.0, 2, "Вітровка", true);
+        Clothes nikeCheap = new Dress("Nike", "Шовк", Size.M, 90.0, 1, 65, "Чорний", 92, 88);
+
+        store.addNewClothes(zara, 3);
+        store.addNewClothes(nikeExpensive, 4);
+        store.addNewClothes(adidas, 2);
+        store.addNewClothes(nikeCheap, 1);
+
+        List<Clothes> sorted = store.getClothesList();
+        Collections.sort(sorted);
+
+        assertEquals(4, sorted.size());
+        assertEquals("Adidas", sorted.get(0).getBrand());
+        assertEquals(nikeCheap, sorted.get(1));
+        assertEquals(nikeExpensive, sorted.get(2));
+        assertEquals("Zara", sorted.get(3).getBrand());
+
+        assertEquals("Zara", store.getClothesList().get(0).getBrand());
     }
 }
