@@ -6,11 +6,19 @@ import java.sql.*;
 import java.util.List;
 import java.util.Properties;
 
+/**
+ * Клас для встановлення підключення з БД та наповнення таблиці даними.
+ */
 public class DatabaseManager {
     private final String url;
     private final String user;
     private final String password;
 
+    /**
+     * Конструктор класу. Зчитує параметри конфігурації з файлу в атрибути класу.
+     * @param configPath шлях до файлу конфігурації
+     * @throws RuntimeException Якщо виникли помилки при зчитуванні з файлу
+     */
     public DatabaseManager(String configPath) {
         Properties props = new Properties();
         try (FileInputStream fis = new FileInputStream(configPath)) {
@@ -23,6 +31,10 @@ public class DatabaseManager {
         this.password = props.getProperty("db.password");
     }
 
+    /**
+     * Метод для виконання операції INSERT до БД. Використовується PreparedStatement.
+     * @param item об'єкт класу Clothes
+     */
     public void insertClothes(Clothes item) {
         String sql = "INSERT INTO clothes (" +
                 "type, brand, material, size, price, quantity, " +
@@ -76,11 +88,16 @@ public class DatabaseManager {
             }
 
             stmt.executeUpdate();
-            System.out.println("[УВАГА] - Об'єкт успішно збережено в базу даних!");
+            System.out.println("\n[УВАГА] - Об'єкт успішно збережено в базу даних!");
         } catch (SQLException e) {
-            System.out.println("[ПОМИЛКА] - Помилка роботи з БД: " + e.getMessage());
+            System.out.println("\n[ПОМИЛКА] - Помилка роботи з БД: " + e.getMessage());
         }
     }
+
+    /**
+     * Метод для перевірки наявності рядків в таблиці.
+     * @return true або false
+     */
     public boolean isTableEmpty() {
         String sql = "SELECT COUNT(*) FROM clothes";
 
@@ -93,25 +110,29 @@ public class DatabaseManager {
                 return count == 0;
             }
         } catch (SQLException e) {
-            System.out.println("[ПОМИЛКА] - Не вдалося перевірити стан таблиці: " + e.getMessage());
+            System.out.println("\n[ПОМИЛКА] - Не вдалося перевірити стан таблиці: " + e.getMessage());
         }
         return false;
     }
 
+    /**
+     * Метод для додавання готових об'єктів з файлу input.json до таблиці БД.
+     * @param items список об'єктів класу Clothes
+     */
     public void seedIfEmpty(List<Clothes> items) {
         if (!isTableEmpty()) {
-            System.out.println("[УВАГА] - База даних уже містить записи. Початкове заповнення пропущено.");
+            System.out.println("\n[УВАГА] - База даних уже містить записи. Початкове заповнення пропущено!");
             return;
         }
 
         if (items == null || items.isEmpty()) {
-            System.out.println("[УВАГА] - Немає даних для початкового заповнення БД.");
+            System.out.println("\n[УВАГА] - Немає даних для початкового заповнення БД!");
             return;
         }
 
         for (Clothes item : items) {
             insertClothes(item);
         }
-        System.out.println("[УВАГА] - Початкове заповнення БД завершено!");
+        System.out.println("\n[УВАГА] - Початкове заповнення БД завершено!");
     }
 }

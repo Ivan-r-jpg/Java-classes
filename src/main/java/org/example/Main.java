@@ -19,7 +19,14 @@ public class Main {
             System.out.println("\n[ПОМИЛКА] - Не вказано шлях до конфігураційного файлу БД!");
             return;
         }
-        DatabaseManager dbManager = new DatabaseManager(args[0]);
+        DatabaseManager dbManager;
+        try {
+            dbManager = new DatabaseManager(args[0]);
+        }
+        catch(RuntimeException e) {
+            System.out.println("\n[ПОМИЛКА] - " + e.getMessage());
+            return;
+        }
         Scanner sc = new Scanner(System.in);
         boolean status = false;
         boolean isProgramRunning = true;
