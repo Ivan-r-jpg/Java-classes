@@ -187,7 +187,7 @@ public class Main {
                         break;
                     }
                     sortClothes(clothesList);
-                    System.out.println("\nРЕЗУЛЬТАТИ СОРТУВАННЯ:\n");
+                    System.out.println("\nРЕЗУЛЬТАТИ СОРТУВАННЯ:");
                     printSorted(clothesList);
                         break;
                 case "5":
@@ -196,7 +196,7 @@ public class Main {
                     isProgramRunning = false;
                     break;
                 default:
-                    System.out.println("\n[УВАГА] - Оберіть один із варіантів виконання програми! (1 або 2 або 3 або 4)");
+                    System.out.println("\n[УВАГА] - Оберіть один із варіантів виконання програми! (1 або 2 або 3 або 4 або 5)");
                     break;
             }
         }
