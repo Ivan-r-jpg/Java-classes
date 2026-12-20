@@ -1,6 +1,7 @@
 package org.example;
 
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Scanner;
 
@@ -29,7 +30,8 @@ public class Main {
                     "\n1 - Пошук об’єкта;" +
                     "\n2 - Створити новий об'єкт;" +
                     "\n3 - Вивести інформацію про всі об'єкти;" +
-                    "\n4 - Завершити роботу.\n");
+                    "\n4 - Вивести відсортовану інформацію про всі товари;" +
+                    "\n5 - Завершити роботу.\n");
             System.out.print("-> Введіть ваш вибір: ");
             String choice = sc.nextLine().trim();
             while (choice.trim().isEmpty()) {
@@ -44,12 +46,11 @@ public class Main {
                     boolean isSubMenuRunning = true;
                     while (isSubMenuRunning) {
                         System.out.println("\nПідменю програми (Оберіть одну з наступних дій):" +
-                                "\n1 - Створити об'єкт класу Clothes;" +
-                                "\n2 - Створити об'єкт класу Pants;" +
-                                "\n3 - Створити об'єкт класу Shirts;" +
-                                "\n4 - Створити об'єкт класу Dress;" +
-                                "\n5 - Створити об'єкт класу Jacket;" +
-                                "\n6 - Повернутися назад до головного меню програми.\n");
+                                "\n1 - Створити об'єкт класу Pants;" +
+                                "\n2 - Створити об'єкт класу Shirts;" +
+                                "\n3 - Створити об'єкт класу Dress;" +
+                                "\n4 - Створити об'єкт класу Jacket;" +
+                                "\n5 - Повернутися назад до головного меню програми.\n");
                         System.out.print("-> Введіть ваш вибір: ");
                         choice = sc.nextLine().trim();
                         while (choice.trim().isEmpty()) {
@@ -62,10 +63,15 @@ public class Main {
                                 status = false; // Змінна-флаг для керування циклом while
                                 while (!status) {
                                     try {
-                                        Clothes base = readBaseClothes(sc);
+                                        Base base = readBaseClothes(sc);
+                                        System.out.print("Введіть довжину штанів (см): ");
+                                        double length = Double.parseDouble(sc.nextLine());
+                                        System.out.print("Вкажіть крій штанів (наприклад, slim, regular, wide): ");
+                                        String fit = sc.nextLine();
 
-                                        store.addNewClothes(base, base.getQuantity());
-                                        System.out.println("\n[УВАГА] - Об'єкт класу Clothes успішно створено!");
+                                        store.addNewClothes(new Pants(base.brand, base.material, base.size, base.price, base.quantity,
+                                                length, fit), base.quantity);
+                                        System.out.println("\n[УВАГА] - Об'єкт класу Pants успішно створено!");
                                         status = true;
                                     } catch (NullPointerException e) {
                                         System.out.println("\n[ПОМИЛКА] - Введено значення null у поле об'єкта!");
@@ -81,15 +87,15 @@ public class Main {
                                 status = false; // Змінна-флаг для керування циклом while
                                 while (!status) {
                                     try {
-                                        Clothes base = readBaseClothes(sc);
-                                        System.out.print("Введіть довжину штанів (см): ");
-                                        double length = Double.parseDouble(sc.nextLine());
-                                        System.out.print("Вкажіть крій штанів (наприклад, slim, regular, wide): ");
-                                        String fit = sc.nextLine();
+                                        Base base = readBaseClothes(sc);
+                                        System.out.print("Вкажіть тип рукавів: ");
+                                        String sleeveType = sc.nextLine();
+                                        System.out.print("Чи є комір? (так / ні): ");
+                                        boolean hasCollar = readYesNo(sc);
 
-                                        store.addNewClothes(new Pants(base.getBrand(), base.getMaterial(), base.getSize(), base.getPrice(), base.getQuantity(),
-                                                length, fit), base.getQuantity());
-                                        System.out.println("\n[УВАГА] - Об'єкт класу Pants успішно створено!");
+                                        store.addNewClothes(new Shirts(base.brand, base.material, base.size, base.price, base.quantity,
+                                                sleeveType, hasCollar), base.quantity);
+                                        System.out.println("\n[УВАГА] - Об'єкт класу Shirts успішно створено!");
                                         status = true;
                                     } catch (NullPointerException e) {
                                         System.out.println("\n[ПОМИЛКА] - Введено значення null у поле об'єкта!");
@@ -102,34 +108,10 @@ public class Main {
                                 break;
                             case "3":
                                 System.out.println("\nОдяг під номером " + (store.getClothesList().size() + 1) + ":");
-                                status = false; // Змінна-флаг для керування циклом while
-                                while (!status) {
-                                    try {
-                                        Clothes base = readBaseClothes(sc);
-                                        System.out.print("Вкажіть тип рукавів: ");
-                                        String sleeveType = sc.nextLine();
-                                        System.out.print("Чи є комір? (так / ні): ");
-                                        boolean hasCollar = readYesNo(sc);
-
-                                        store.addNewClothes(new Shirts(base.getBrand(), base.getMaterial(), base.getSize(), base.getPrice(), base.getQuantity(),
-                                                sleeveType, hasCollar), base.getQuantity());
-                                        System.out.println("\n[УВАГА] - Об'єкт класу Shirts успішно створено!");
-                                        status = true;
-                                    } catch (NullPointerException e) {
-                                        System.out.println("\n[ПОМИЛКА] - Введено значення null у поле об'єкта!");
-                                    } catch (NumberFormatException e) {
-                                        System.out.println("\n[ПОМИЛКА] - Введено нечислове значення!");
-                                    } catch (IllegalArgumentException e) {
-                                        System.out.println("\n[ПОМИЛКА] - " + e.getMessage());
-                                    }
-                                }
-                                break;
-                            case "4":
-                                System.out.println("\nОдяг під номером " + (store.getClothesList().size() + 1) + ":");
                                 status = false;
                                 while (!status) {
                                     try {
-                                        Clothes base = readBaseClothes(sc);
+                                        Base base = readBaseClothes(sc);
 
                                         System.out.print("Вкажіть обхват талії (см): ");
                                         double waistCircumference = Double.parseDouble(sc.nextLine());
@@ -141,10 +123,10 @@ public class Main {
                                         double chestCircumference = Double.parseDouble(sc.nextLine());
 
                                         store.addNewClothes(new Dress(
-                                                base.getBrand(), base.getMaterial(), base.getSize(),
-                                                base.getPrice(), base.getQuantity(),
+                                                base.brand, base.material, base.size,
+                                                base.price, base.quantity,
                                                 waistCircumference, dressColor, hipCircumference, chestCircumference
-                                        ), base.getQuantity());
+                                        ), base.quantity);
                                         System.out.println("\n[УВАГА] - Об'єкт класу Dress успішно створено!");
                                         status = true;
                                     } catch (NullPointerException e) {
@@ -156,12 +138,13 @@ public class Main {
                                     }
                                 }
                                 break;
-                            case "5":
+
+                            case "4":
                                 System.out.println("\nОдяг під номером " + (store.getClothesList().size() + 1) + ":");
                                 status = false;
                                 while (!status) {
                                     try {
-                                        Clothes base = readBaseClothes(sc);
+                                        Base base = readBaseClothes(sc);
 
                                         System.out.print("Вкажіть тип куртки: ");
                                         String jacketType = sc.nextLine();
@@ -169,10 +152,10 @@ public class Main {
                                         boolean hasCuff = readYesNo(sc);
 
                                         store.addNewClothes(new Jacket(
-                                                base.getBrand(), base.getMaterial(), base.getSize(),
-                                                base.getPrice(), base.getQuantity(),
+                                                base.brand, base.material, base.size,
+                                                base.price, base.quantity,
                                                 jacketType, hasCuff
-                                        ), base.getQuantity());
+                                        ), base.quantity);
                                         System.out.println("\n[УВАГА] - Об'єкт класу Jacket успішно створено!");
                                         status = true;
                                     } catch (NullPointerException e) {
@@ -184,7 +167,7 @@ public class Main {
                                     }
                                 }
                                 break;
-                            case "6":
+                            case "5":
                                 System.out.println("\n[ПОВІДОМЛЕННЯ] - Вихід у головне меню...");
                                 isSubMenuRunning = false;
                                 break;
@@ -198,6 +181,16 @@ public class Main {
                     System.out.println(store);
                     break;
                 case "4":
+                    List<Clothes> clothesList = store.getClothesList();
+                    if(clothesList.isEmpty()) {
+                        System.out.println("\n[УВАГА] - Список товарів зараз порожній, нічого поки сортувати!");
+                        break;
+                    }
+                    sortClothes(clothesList);
+                    System.out.println("\nРЕЗУЛЬТАТИ СОРТУВАННЯ:\n");
+                    printSorted(clothesList);
+                        break;
+                case "5":
                     FileManager.saveToJson(store.getClothesList(), FILE_NAME);
                     System.out.println("\n[УВАГА] - Завершення роботи програми...");
                     isProgramRunning = false;
@@ -210,7 +203,23 @@ public class Main {
         sc.close();
     }
 
-    private static Clothes readBaseClothes(Scanner sc) {
+    private static class Base {
+        private final double price;
+        private final String brand;
+        private final String material;
+        private final Size size;
+        private final int quantity;
+
+        public Base(String brand, String material, Size size, double price, int quantity) {
+            this.brand = brand;
+            this.material = material;
+            this.size = size;
+            this.price = price;
+            this.quantity = quantity;
+        }
+
+    }
+    private static Base readBaseClothes(Scanner sc) {
         System.out.print("\nНазвіть бренд одягу: ");
         String brand = sc.nextLine();
         System.out.print("Оберіть розмір одягу (" + Arrays.toString(Size.values()) + "): ");
@@ -222,7 +231,7 @@ public class Main {
         System.out.print("Введіть кількість даного одягу на складі: ");
         int quantity = Integer.parseInt(sc.nextLine());
 
-        return new Clothes(brand, material, size, price, quantity);
+        return new Base(brand, material, size, price, quantity);
     }
 
     private static boolean readYesNo(Scanner sc) {
@@ -303,6 +312,19 @@ public class Main {
                 System.out.println(item);
                 iter++;
             }
+        }
+    }
+
+    private static void sortClothes(List<Clothes> list) {
+        Collections.sort(list);
+    }
+
+    private static void printSorted(List<Clothes> sortedList) {
+        int iter = 1;
+        for (Clothes item : sortedList) {
+            System.out.println("\nТовар №" + iter + ":");
+            System.out.println(item);
+            iter++;
         }
     }
 }
