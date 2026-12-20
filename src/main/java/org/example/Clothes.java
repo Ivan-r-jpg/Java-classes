@@ -3,13 +3,13 @@ package org.example;
 import java.util.Objects;
 
 /**
- * Клас Clothes описує одяг.
+ * Абстрактний клас Clothes описує загальні параметри одягу.
  * Містить приватні поля: ціна, бренд, матеріал, розмір, кількість на складі.
  * Містить сетери та гетери по всім полям.
  * Містить порожній, конструктор з параметрами та конструктор копіювання.
  * Містить перевизначені методи: toString() та equals(Object o).
  */
-public class Clothes {
+public abstract class Clothes implements Comparable<Clothes> {
     private double price;
     private String brand;
     private String material;
@@ -183,5 +183,31 @@ public class Clothes {
         return (this.price == clothes.price) && (Objects.equals(this.brand, clothes.brand))
                 && (Objects.equals(this.material, clothes.material))
                 && (Objects.equals(this.size, clothes.size));
+    }
+
+    /**
+     * Перевизначений метод compareTo(T other)
+     * @param other the object to be compared.
+     * @return int - якщо більше 0, то this переважає, якщо 0 - об'єкти рівні, якщо менше 0, то other переважає
+     * @throws NullPointerException Якщо замість об'єкта Clothes передано null-значення
+     */
+    @Override
+    public int compareTo(Clothes other) {
+        if (other == null) {
+            throw new NullPointerException("Неможливо порівняти з null!");
+        }
+        int result = this.brand.compareToIgnoreCase(other.brand);
+        if(result != 0) {
+            return result;
+        }
+        result = Double.compare(this.price, other.price);
+        if(result != 0) {
+            return result;
+        }
+        result = this.size.compareTo(other.size);
+        if(result != 0) {
+            return result;
+        }
+        return this.material.compareToIgnoreCase(other.material);
     }
 }
