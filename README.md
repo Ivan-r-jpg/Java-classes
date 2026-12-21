@@ -1,19 +1,21 @@
-# OOP in Java: Abstract Classes, Comparable Sorting, Inheritance, Polymorphism, Aggregation, Collections, Search, and JSON Persistence
+# OOP in Java: Abstract Classes, Inner Classes, Comparable & Comparator Sorting, Inheritance, Polymorphism, Aggregation, Collections, Search, and JSON Persistence
 
-A modular Java Maven console application modeling a clothing store inventory domain (`Clothes` and `Store`). The project demonstrates core Object-Oriented Programming principles—encapsulation, abstraction, inheritance, polymorphism, aggregation, and interface implementation (`Comparable`)—combined with `ArrayList` collections, wrapper classes (`Integer`), multi-criteria non-destructive search, deterministic sorting, a two-level interactive console menu, and JSON file persistence using **Gson**.
+A modular Java Maven console application modeling a clothing store inventory domain (`Clothes` and `Store`). The project demonstrates core Object-Oriented Programming principles—encapsulation, abstraction, inheritance, polymorphism, aggregation, inner classes, and interface implementation (`Comparable` and `Comparator`)—combined with `ArrayList` collections, wrapper classes (`Integer`), multi-criteria non-destructive search, deterministic natural and custom sorting, a two-level interactive console menu, and JSON file persistence using **Gson**.
 
 ## Key Features
 * **Abstract Base Class & 4-Subclass Hierarchy:** Abstract base class `Clothes` implementing `Comparable<Clothes>`, extended by four concrete subclasses (`Pants`, `Shirts`, `Dress`, `Jacket`) alongside a `Size` enumeration (`XS`–`XXL`).
-* **Natural Ordering & Sorting (`Comparable<Clothes>`):**
-  * `Clothes.compareTo(Clothes other)` provides deterministic, multi-level sorting: **brand** (case-insensitive) → **price** (`Double.compare`) → **size** (`Size` enum order) → **material** (case-insensitive), with explicit `null` validation (`NullPointerException`).
-  * Dedicated menu option (`4`) sorts a defensive copy of the store's inventory via `Collections.sort(...)` and displays the ordered catalog without mutating the original internal collections in `Store`.
+* **Natural Ordering (`Comparable<Clothes>`):**
+  * `Clothes.compareTo(Clothes other)` provides deterministic, multi-level natural ordering: **brand** (case-insensitive) → **price** (`Double.compare`) → **size** (`Size` enum order) → **material** (case-insensitive), with explicit `null` validation (`NullPointerException`).
+* **Multi-Criteria Sorting (`Comparator<Clothes>` & Anonymous Inner Classes):**
+  * Dedicated sorting submenu (`printSortSubMenu`) under menu option `4`, allowing users to sort a defensive copy of the store's inventory by **brand** (A–Z, case-insensitive), **price** (ascending), or **size** (`XS`–`XXL`), or return to the main menu (`0`).
+  * Each sorting criterion is implemented using an **anonymous inner class** implementing `Comparator<Clothes>` (strictly without lambdas, `Stream API`, `var`, or `goto`) and executed via `Collections.sort(list, comparator)` without mutating the original collections in `Store`.
   * Gracefully handles empty lists, single-element lists, and multi-element collections across all concrete subclasses.
 * **Aggregation & Inventory Management (`Store`):**
   * Dedicated container class `Store` (with validated `storeName` and `storeAddress`) that aggregates two synchronized collections: `ArrayList<Clothes>` for items and `ArrayList<Integer>` (wrapper class) for their respective stock quantities.
   * `addNewClothes(Clothes cl, int quantity)` validates input parameters, appends unique items, and automatically increments the stock quantity when an identical item already exists in the catalog.
   * Getters (`getClothesList()`, `getQuantities()`) return defensive copies to protect internal collections from external mutation.
 * **Defensive Programming & Validation:** Dedicated setter validation with `IllegalArgumentException` checks, copy constructors, and overridden `toString()` / `equals(Object o)` methods across all domain classes.
-* **Two-Level Console Menu:** Interactive CLI in `Main` operating through the `Store` interface, featuring a 5-option main menu (Search, Create, Display Store Inventory, Display Sorted Inventory, Exit), dedicated submenus for searching and creating instances of the four concrete subclasses (using a private static `Base` input container), and input error handling.
+* **Two-Level Console Menu:** Interactive CLI in `Main` operating through the `Store` interface, featuring a 5-option main menu (Search, Create, Display Store Inventory, Sort & Display Inventory, Exit), dedicated submenus for searching, sorting, and creating instances of the four concrete subclasses (using a private static `Base` input container), and input error handling.
 * **Collection Search:**
   * Dedicated search submenu (`printSubMenu`) delegating queries to `Store` instance methods: `searchByBrand(String)` (case-insensitive), `searchBySize(Size)`, and `searchByPriceRange(double, double)`.
   * Implemented using standard loops without `Stream API`, `var`, or `goto`.
@@ -23,7 +25,7 @@ A modular Java Maven console application modeling a clothing store inventory dom
   * Preserves exact concrete subclass types (`Pants`, `Shirts`, `Dress`, `Jacket`) during serialization and deserialization using a `"type"` discriminator field (`JsonParser`, `toJsonTree`, `fromJson`).
   * Validates deserialized records through copy constructors and gracefully skips corrupted, unknown, or invalid entries without interrupting the load process.
   * Uses explicit `UTF-8` encoding (`StandardCharsets.UTF_8`) and `try-with-resources`.
-* **Quality Assurance:** Automated JUnit 5 unit tests (covering abstraction, the `Clothes` hierarchy, polymorphism, `Comparable` / `Collections.sort` edge cases, and `Store` aggregation/search logic), SpotBugs static analysis, Javadoc documentation, and GitHub Actions CI (`Java CI with Maven`).
+* **Quality Assurance:** Automated JUnit 5 unit tests (covering abstraction, the `Clothes` hierarchy, polymorphism, `Comparable` / `Comparator` sorting edge cases, and `Store` aggregation/search logic), SpotBugs static analysis, Javadoc documentation, and GitHub Actions CI (`Java CI with Maven`).
 
 ## Tech Stack
 * **Java:** JDK 21
@@ -59,7 +61,3 @@ The project follows the standard Maven architecture:
  ┃         ┗ 📜 ProgramTests.java
  ┣ 📜 .gitignore
  ┣ 📜 LICENSE
- ┣ 📜 README.md
- ┣ 📜 input.json
- ┗ 📜 pom.xml
-```
