@@ -236,10 +236,11 @@ public class Main {
         boolean isSubMenuRunning = true;
         while (isSubMenuRunning) {
             System.out.println("\nПідменю програми (Оберіть одну з наступних дій):" +
-                    "\n1 - Пошук за брендом;" +
-                    "\n2 - Пошук за розміром;" +
-                    "\n3 - Пошук за діапазоном цін;" +
-                    "\n4 - Повернутися назад до головного меню програми.\n");
+                    "\n1 - Пошук за UUID;" +
+                    "\n2 - Пошук за брендом;" +
+                    "\n3 - Пошук за розміром;" +
+                    "\n4 - Пошук за діапазоном цін;" +
+                    "\n5 - Повернутися назад до головного меню програми.\n");
             System.out.print("-> Введіть ваш вибір: ");
             String choice = sc.nextLine().trim();
             while (choice.trim().isEmpty()) {
@@ -248,6 +249,21 @@ public class Main {
             }
             switch (choice) {
                 case "1":
+                    System.out.print("\nВведіть ідентифікатор одягу, який бажаєте знайти: ");
+                    String str = sc.nextLine().trim();
+                    while(str.isEmpty()) {
+                        System.out.print("\n[УВАГА] - Ви ввели порожній рядок!\n\nВведіть ще раз ідентифікатор одягу, який бажаєте знайти: ");
+                        str = sc.nextLine().trim();
+                    }
+                    try {
+                       UUID uuid = UUID.fromString(str);
+                        printResult(store.searchByUUID(uuid));
+                    }
+                    catch(IllegalArgumentException e) {
+                        System.out.println("\n[ПОМИЛКА] - Введено неправильний формат (Формат: xxxxxxxx-xxxx-Mxxx-Nxxx-xxxxxxxxxxxx)!");
+                    }
+                    break;
+                case "2":
                 System.out.print("\nВведіть назву бренду, за яким плануєте шукати речі: ");
                 String brand = sc.nextLine().trim();
                 while(brand.isEmpty()) {
@@ -256,7 +272,7 @@ public class Main {
                 }
                 printResult(store.searchByBrand(brand));
                 break;
-                case "2":
+                case "3":
                     try {
                         System.out.print("\nВведіть розмір одягу (" + Arrays.toString(Size.values()) + "): ");
                         Size size = Size.valueOf(sc.nextLine().trim().toUpperCase());
@@ -265,7 +281,7 @@ public class Main {
                         System.out.println("\n[ПОМИЛКА] - Некоректний розмір! Оберіть значення зі списку.");
                     }
                     break;
-                case "3":
+                case "4":
                     try {
                         System.out.print("\nВведіть мінімальну ціну ($): ");
                         double minPrice = Double.parseDouble(sc.nextLine().trim());
@@ -280,7 +296,7 @@ public class Main {
                         System.out.println("\n[ПОМИЛКА] - Введено нечислове значення!");
                     }
                     break;
-                case "4":
+                case "5":
                     System.out.println("\n[ПОВІДОМЛЕННЯ] - Вихід у головне меню...");
                     isSubMenuRunning = false;
                     break;

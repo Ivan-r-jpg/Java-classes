@@ -1,15 +1,17 @@
 package org.example;
 
 import java.util.Objects;
+import java.util.UUID;
 
 /**
  * Абстрактний клас Clothes описує загальні параметри одягу.
- * Містить приватні поля: ціна, бренд, матеріал, розмір, кількість на складі.
+ * Містить приватні поля: унікальний ідентифікатор, ціна, бренд, матеріал, розмір, кількість на складі.
  * Містить сетери та гетери по всім полям.
  * Містить порожній, конструктор з параметрами та конструктор копіювання.
  * Містить перевизначені методи: toString() та equals(Object o).
  */
-public abstract class Clothes implements Comparable<Clothes> {
+public abstract class Clothes implements Comparable<Clothes>, Identifiable {
+    private UUID uuid;
     private double price;
     private String brand;
     private String material;
@@ -20,7 +22,9 @@ public abstract class Clothes implements Comparable<Clothes> {
      * Порожній конструктор.
      * Потрібний для того аби швидко створити порожній екземпляр класу.
      */
-    public Clothes(){}
+    public Clothes() {
+        this.uuid = UUID.randomUUID();
+    }
 
     /**
      * Конструктор з параметрами.
@@ -31,6 +35,7 @@ public abstract class Clothes implements Comparable<Clothes> {
      * @param quantity к-сть на складі
      */
     public Clothes(String brand, String material, Size size, double price, int quantity) {
+        this.uuid = UUID.randomUUID();
         setBrand(brand);
         setMaterial(material);
         setSize(size);
@@ -45,7 +50,12 @@ public abstract class Clothes implements Comparable<Clothes> {
      */
     public Clothes(Clothes other) {
         if (other == null) throw new NullPointerException();
-
+        if (other.getUuid() == null) {
+            this.uuid = UUID.randomUUID();
+        }
+        else {
+            this.uuid = other.uuid;
+        }
         setBrand(other.getBrand());
         setMaterial(other.getMaterial());
         setSize(other.getSize());
@@ -162,10 +172,18 @@ public abstract class Clothes implements Comparable<Clothes> {
      * @return String
      */
     @Override
-    public String toString(){
-        return "\nЦіна одягу: " + this.price + "\nБренд: " + this.brand + "\nМатеріал: " + this.material
+    public String toString() {
+        return "\nUUID: " + this.uuid + "\nЦіна одягу: " + this.price + "\nБренд: " + this.brand + "\nМатеріал: " + this.material
                 + "\nРозмір: " + this.size
                 + "\nКількість на складі: " + this.quantity;
+    }
+
+    /**
+     * Метод для виводу короткої інформації про об'єкт
+     * @return String
+     */
+    public String toShortString() {
+        return this.getClass().getSimpleName() + ": " + this.brand + " | UUID: " + this.uuid;
     }
 
     /**
@@ -209,5 +227,14 @@ public abstract class Clothes implements Comparable<Clothes> {
             return result;
         }
         return this.material.compareToIgnoreCase(other.material);
+    }
+
+    /**
+     * Перевизначений метод інтерфейсу Identifiable.
+     * @return унікальний ідентифікатор об'єкта
+     */
+    @Override
+    public UUID getUuid() {
+        return this.uuid;
     }
 }
