@@ -5,8 +5,8 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>org.example</groupId>
-    <artifactId>lab.14</artifactId>
-    <version>3.6</version>
+    <artifactId>lab.15</artifactId>
+    <version>3.6.2</version>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>
