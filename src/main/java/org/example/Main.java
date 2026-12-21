@@ -1,9 +1,6 @@
 package org.example;
 
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-import java.util.Scanner;
+import java.util.*;
 
 /**
  * Головний клас програми.
@@ -186,7 +183,7 @@ public class Main {
                         System.out.println("\n[УВАГА] - Список товарів зараз порожній, нічого поки сортувати!");
                         break;
                     }
-                    sortClothes(clothesList);
+                    printSortSubMenu(sc, store);
                     System.out.println("\nРЕЗУЛЬТАТИ СОРТУВАННЯ:");
                     printSorted(clothesList);
                         break;
@@ -315,16 +312,74 @@ public class Main {
         }
     }
 
-    private static void sortClothes(List<Clothes> list) {
-        Collections.sort(list);
-    }
-
     private static void printSorted(List<Clothes> sortedList) {
         int iter = 1;
         for (Clothes item : sortedList) {
             System.out.println("\nТовар №" + iter + ":");
             System.out.println(item);
             iter++;
+        }
+    }
+
+    private static void printSortSubMenu(Scanner sc, Store store) {
+        List<Clothes> clothesList = store.getClothesList();
+        if (clothesList.isEmpty()) {
+            System.out.println("\n[УВАГА] - Список товарів зараз порожній, нічого поки сортувати!");
+            return;
+        }
+
+        boolean isSortMenuRunning = true;
+        while (isSortMenuRunning) {
+            System.out.println("\nОберіть критерій сортування:" +
+                    "\n1 - Сортувати за брендом (А-Я);" +
+                    "\n2 - Сортувати за ціною (від дешевших до дорожчих);" +
+                    "\n3 - Сортувати за розміром (XS-XXL);" +
+                    "\n0 - Повернутися в головне меню.\n");
+            System.out.print("-> Введіть ваш вибір: ");
+            String choice = sc.nextLine().trim();
+
+            Comparator<Clothes> comparator = null;
+
+            switch (choice) {
+                case "1":
+                    comparator = new Comparator<Clothes>() {
+                        @Override
+                        public int compare(Clothes o1, Clothes o2) {
+                            return o1.getBrand().compareToIgnoreCase(o2.getBrand());
+                        }
+                    };
+                    break;
+                case "2":
+                    comparator = new Comparator<Clothes>() {
+                        @Override
+                        public int compare(Clothes o1, Clothes o2) {
+                            return Double.compare(o1.getPrice(), o2.getPrice());
+                        }
+                    };
+                    break;
+                case "3":
+                    comparator = new Comparator<Clothes>() {
+                        @Override
+                        public int compare(Clothes o1, Clothes o2) {
+                            return o1.getSize().compareTo(o2.getSize());
+                        }
+                    };
+                    break;
+                case "0":
+                    System.out.println("\n[ПОВІДОМЛЕННЯ] - Вихід у головне меню...");
+                    isSortMenuRunning = false;
+                    break;
+                default:
+                    System.out.println("\n[УВАГА] - Оберіть один із варіантів (0, 1, 2 або 3)!");
+                    break;
+            }
+
+            if (comparator != null) {
+                List<Clothes> sortedList = store.getClothesList();
+                Collections.sort(sortedList, comparator);
+                System.out.println("\nРЕЗУЛЬТАТИ СОРТУВАННЯ:");
+                printSorted(sortedList);
+            }
         }
     }
 }
