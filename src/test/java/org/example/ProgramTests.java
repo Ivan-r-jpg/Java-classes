@@ -2,6 +2,7 @@ package org.example;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.UUID;
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -397,5 +398,55 @@ public class ProgramTests {
         assertEquals(Size.M, sorted.get(1).getSize());
         assertEquals(Size.XL, sorted.get(2).getSize());
         assertEquals(Size.XL, store.getClothesList().get(0).getSize());
+    }
+
+    @Test
+    public void testUuidGenerationAndUniqueness() {
+        Clothes item1 = new Pants("Nike", "Бавовна", Size.M, 100.0, 5, 102, "slim");
+        Clothes item2 = new Pants("Nike", "Бавовна", Size.M, 100.0, 5, 102, "slim");
+        Pants copy = new Pants((Pants) item1);
+
+        assertTrue(item1 instanceof Identifiable);
+        assertNotNull(item1.getUuid());
+        assertNotNull(item2.getUuid());
+        assertNotEquals(item1.getUuid(), item2.getUuid());
+        assertEquals(item1.getUuid(), copy.getUuid());
+    }
+
+    @Test
+    public void testToStringAndToShortStringContainUuid() {
+        Clothes shirt = new Shirts("Zara", "Льон", Size.S, 70.0, 3, "Короткий", false);
+        String uuidStr = shirt.getUuid().toString();
+
+        assertTrue(shirt.toString().contains("UUID: " + uuidStr));
+        assertEquals("Shirts: Zara | UUID: " + uuidStr, shirt.toShortString());
+    }
+
+    @Test
+    public void testSearchByUuidFound() {
+        Store store = new Store("Galileo", "вул. Незалежності 2");
+        Clothes pants = new Pants("Nike", "Бавовна", Size.M, 85.0, 5, 102, "slim");
+        Clothes jacket = new Jacket("Adidas", "Нейлон", Size.XL, 200.0, 2, "Вітровка", true);
+
+        store.addNewClothes(pants, 5);
+        store.addNewClothes(jacket, 2);
+
+        List<Clothes> found = store.searchByUUID(jacket.getUuid());
+
+        assertEquals(1, found.size());
+        assertEquals(jacket.getUuid(), found.get(0).getUuid());
+        assertEquals("Adidas", found.get(0).getBrand());
+    }
+
+    @Test
+    public void testSearchByUuidNotFoundAndNull() {
+        Store store = new Store("Galileo", "вул. Незалежності 2");
+        store.addNewClothes(new Pants("Nike", "Бавовна", Size.M, 85.0, 5, 102, "slim"), 5);
+
+        List<Clothes> notFound = store.searchByUUID(UUID.randomUUID());
+        assertTrue(notFound.isEmpty());
+
+        List<Clothes> nullResult = store.searchByUUID(null);
+        assertTrue(nullResult.isEmpty());
     }
 }
