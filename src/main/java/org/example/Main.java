@@ -178,15 +178,8 @@ public class Main {
                     System.out.println(store);
                     break;
                 case "4":
-                    List<Clothes> clothesList = store.getClothesList();
-                    if(clothesList.isEmpty()) {
-                        System.out.println("\n[УВАГА] - Список товарів зараз порожній, нічого поки сортувати!");
-                        break;
-                    }
                     printSortSubMenu(sc, store);
-                    System.out.println("\nРЕЗУЛЬТАТИ СОРТУВАННЯ:");
-                    printSorted(clothesList);
-                        break;
+                    break;
                 case "5":
                     FileManager.saveToJson(store.getClothesList(), FILE_NAME);
                     System.out.println("\n[УВАГА] - Завершення роботи програми...");
