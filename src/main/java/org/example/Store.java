@@ -3,6 +3,7 @@ package org.example;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.UUID;
 
 /**
  * Агрегатний клас Store.
@@ -157,6 +158,25 @@ public class Store {
         for (Clothes item : this.clothesArrayList) {
             if (item.getPrice() >= minPrice && item.getPrice() <= maxPrice) {
                 results.add(item);
+            }
+        }
+        return results;
+    }
+
+    /**
+     * Метод для пошуку необхідного товару за унікальним ідентифікатором.
+     * @param uuid унікальний ідентифікатор одягу
+     * @return список з одного (якщо знайдено) або нуль елементів (якщо не знайдено)
+     */
+    public List<Clothes> searchByUUID (UUID uuid) {
+        List<Clothes> results = new ArrayList<Clothes>();
+        if (uuid == null) {
+            return results;
+        }
+        for(Clothes item : this.clothesArrayList) {
+            if (item.getUuid().equals(uuid)) {
+                results.add(item);
+                break;
             }
         }
         return results;
