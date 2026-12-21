@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -329,5 +330,86 @@ public class ProgramTests {
         assertEquals("Zara", sorted.get(3).getBrand());
 
         assertEquals("Zara", store.getClothesList().get(0).getBrand());
+    }
+
+    @Test
+    public void testComparatorByBrand() {
+        Store store = new Store("Galileo", "вул. Незалежності 2");
+        Clothes zara = new Shirts("Zara", "Льон", Size.S, 70.0, 3, "Короткий", false);
+        Clothes nike = new Pants("nike", "Джинс", Size.L, 120.0, 4, 105, "regular");
+        Clothes adidas = new Jacket("Adidas", "Нейлон", Size.XL, 200.0, 2, "Вітровка", true);
+
+        store.addNewClothes(zara, 3);
+        store.addNewClothes(nike, 4);
+        store.addNewClothes(adidas, 2);
+
+        List<Clothes> sorted = store.getClothesList();
+        Comparator<Clothes> byBrand = new Comparator<Clothes>() {
+            @Override
+            public int compare(Clothes o1, Clothes o2) {
+                return o1.getBrand().compareToIgnoreCase(o2.getBrand());
+            }
+        };
+
+        Collections.sort(sorted, byBrand);
+
+        assertEquals("Adidas", sorted.get(0).getBrand());
+        assertEquals("nike", sorted.get(1).getBrand());
+        assertEquals("Zara", sorted.get(2).getBrand());
+        assertEquals("Zara", store.getClothesList().get(0).getBrand());
+    }
+
+    @Test
+    public void testComparatorByPrice() {
+        Store store = new Store("Galileo", "вул. Незалежності 2");
+        Clothes expensive = new Jacket("Adidas", "Нейлон", Size.XL, 200.0, 2, "Вітровка", true);
+        Clothes cheap = new Shirts("Zara", "Льон", Size.S, 70.0, 3, "Короткий", false);
+        Clothes medium = new Pants("Nike", "Джинс", Size.L, 120.0, 4, 105, "regular");
+
+        store.addNewClothes(expensive, 2);
+        store.addNewClothes(cheap, 3);
+        store.addNewClothes(medium, 4);
+
+        List<Clothes> sorted = store.getClothesList();
+        Comparator<Clothes> byPrice = new Comparator<Clothes>() {
+            @Override
+            public int compare(Clothes o1, Clothes o2) {
+                return Double.compare(o1.getPrice(), o2.getPrice());
+            }
+        };
+
+        Collections.sort(sorted, byPrice);
+
+        assertEquals(70.0, sorted.get(0).getPrice());
+        assertEquals(120.0, sorted.get(1).getPrice());
+        assertEquals(200.0, sorted.get(2).getPrice());
+        assertEquals(200.0, store.getClothesList().get(0).getPrice());
+    }
+
+    @Test
+    public void testComparatorBySize() {
+        Store store = new Store("Galileo", "вул. Незалежності 2");
+        Clothes sizeXL = new Jacket("Adidas", "Нейлон", Size.XL, 200.0, 2, "Вітровка", true);
+        Clothes sizeXS = new Dress("Mango", "Шовк", Size.XS, 150.0, 1, 62, "Синій", 88, 84);
+        Clothes sizeM = new Pants("Nike", "Джинс", Size.M, 120.0, 4, 105, "regular");
+
+        store.addNewClothes(sizeXL, 2);
+        store.addNewClothes(sizeXS, 1);
+        store.addNewClothes(sizeM, 4);
+
+        List<Clothes> sorted = store.getClothesList();
+        Comparator<Clothes> bySize = new Comparator<Clothes>() {
+            @Override
+            public int compare(Clothes o1, Clothes o2) {
+                return o1.getSize().compareTo(o2.getSize());
+            }
+        };
+
+        Collections.sort(sorted, bySize);
+
+        assertEquals(Size.XS, sorted.get(0).getSize());
+        assertEquals(Size.M, sorted.get(1).getSize());
+        assertEquals(Size.XL, sorted.get(2).getSize());
+        assertEquals(Size.XL, store.getClothesList().get(0).getSize());
     }
 }
