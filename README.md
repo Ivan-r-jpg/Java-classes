@@ -1,9 +1,13 @@
-# OOP in Java: Abstract Classes, Lambda Expressions, Comparable & Comparator Sorting, Inheritance, Polymorphism, Aggregation, Collections, Search, and JSON Persistence
+# OOP in Java: Abstract Classes, Interfaces (`Identifiable`, `Comparable`, `Comparator`), UUID Identification, Lambda Expressions, Inheritance, Polymorphism, Aggregation, Collections, Search, and JSON Persistence
 
-A modular Java Maven console application modeling a clothing store inventory domain (`Clothes` and `Store`). The project demonstrates core Object-Oriented Programming principles—encapsulation, abstraction, inheritance, polymorphism, aggregation, lambda expressions, and interface implementation (`Comparable` and `Comparator`)—combined with `ArrayList` collections, wrapper classes (`Integer`), multi-criteria non-destructive search, deterministic natural and custom sorting, a two-level interactive console menu, and JSON file persistence using **Gson**.
+A modular Java Maven console application modeling a clothing store inventory domain (`Clothes` and `Store`). The project demonstrates core Object-Oriented Programming principles—encapsulation, abstraction, inheritance, polymorphism, aggregation, lambda expressions, and interface implementation (`Identifiable`, `Comparable`, and `Comparator`)—combined with stable `UUID` object identification, `ArrayList` collections, wrapper classes (`Integer`), multi-criteria non-destructive search, deterministic natural and custom sorting, a two-level interactive console menu, and JSON file persistence using **Gson**.
 
 ## Key Features
-* **Abstract Base Class & 4-Subclass Hierarchy:** Abstract base class `Clothes` implementing `Comparable<Clothes>`, extended by four concrete subclasses (`Pants`, `Shirts`, `Dress`, `Jacket`) alongside a `Size` enumeration (`XS`–`XXL`).
+* **Abstract Base Class & 4-Subclass Hierarchy:** Abstract base class `Clothes` implementing `Comparable<Clothes>` and `Identifiable`, extended by four concrete subclasses (`Pants`, `Shirts`, `Dress`, `Jacket`) alongside a `Size` enumeration (`XS`–`XXL`).
+* **Stable UUID Identification (`Identifiable`):**
+  * Custom `Identifiable` interface defining the `UUID getUuid()` contract.
+  * Every `Clothes` instance automatically receives a unique `java.util.UUID` (`UUID.randomUUID()`) upon creation; copy constructors preserve existing UUIDs (or generate a new one if `null`, ensuring compatibility with legacy JSON records).
+  * `toString()` displays the object's UUID in full output, and `toShortString()` provides a concise representation (`ClassName: Brand | UUID: ...`).
 * **Natural Ordering (`Comparable<Clothes>`):**
   * `Clothes.compareTo(Clothes other)` provides deterministic, multi-level natural ordering: **brand** (case-insensitive) → **price** (`Double.compare`) → **size** (`Size` enum order) → **material** (case-insensitive), with explicit `null` validation (`NullPointerException`).
 * **Multi-Criteria Sorting (`Comparator<Clothes>` & Lambda Expressions):**
@@ -17,15 +21,15 @@ A modular Java Maven console application modeling a clothing store inventory dom
 * **Defensive Programming & Validation:** Dedicated setter validation with `IllegalArgumentException` checks, copy constructors, and overridden `toString()` / `equals(Object o)` methods across all domain classes.
 * **Two-Level Console Menu:** Interactive CLI in `Main` operating through the `Store` interface, featuring a 5-option main menu (Search, Create, Display Store Inventory, Sort & Display Inventory, Exit), dedicated submenus for searching, sorting, and creating instances of the four concrete subclasses (using a private static `Base` input container), and input error handling.
 * **Collection Search:**
-  * Dedicated search submenu (`printSubMenu`) delegating queries to `Store` instance methods: `searchByBrand(String)` (case-insensitive), `searchBySize(Size)`, and `searchByPriceRange(double, double)`.
+  * Dedicated search submenu (`printSubMenu`) delegating queries to `Store` instance methods: `searchByUUID(UUID)`, `searchByBrand(String)` (case-insensitive), `searchBySize(Size)`, and `searchByPriceRange(double, double)`.
   * Implemented using standard loops without `Stream API`, `var`, or `goto`.
-  * Preserves the original `ArrayList` intact (no sorting, deletion, or mutation during search) and validates user input (empty strings, invalid sizes, non-numeric or inverted price ranges).
+  * Preserves the original `ArrayList` intact (no sorting, deletion, or mutation during search) and validates user input (empty strings, invalid UUID format via `UUID.fromString`, invalid sizes, non-numeric or inverted price ranges).
 * **JSON File Persistence (`input.json`):**
   * Automatically loads saved objects from `input.json` on startup via `FileManager` and populates the `Store` through `addNewClothes(...)`; persists the updated inventory on exit using `store.getClothesList()`.
-  * Preserves exact concrete subclass types (`Pants`, `Shirts`, `Dress`, `Jacket`) during serialization and deserialization using a `"type"` discriminator field (`JsonParser`, `toJsonTree`, `fromJson`).
+  * Preserves exact concrete subclass types (`Pants`, `Shirts`, `Dress`, `Jacket`) and their UUIDs during serialization and deserialization using a `"type"` discriminator field (`JsonParser`, `toJsonTree`, `fromJson`).
   * Validates deserialized records through copy constructors and gracefully skips corrupted, unknown, or invalid entries without interrupting the load process.
   * Uses explicit `UTF-8` encoding (`StandardCharsets.UTF_8`) and `try-with-resources`.
-* **Quality Assurance:** Automated JUnit 5 unit tests (covering abstraction, the `Clothes` hierarchy, polymorphism, `Comparable` / `Comparator` lambda sorting edge cases, and `Store` aggregation/search logic), SpotBugs static analysis, Javadoc documentation, and GitHub Actions CI (`Java CI with Maven`).
+* **Quality Assurance:** Automated JUnit 5 unit tests (covering abstraction, `Identifiable` / UUID generation and search, the `Clothes` hierarchy, polymorphism, `Comparable` / `Comparator` lambda sorting edge cases, and `Store` aggregation/search logic), SpotBugs static analysis, Javadoc documentation, and GitHub Actions CI (`Java CI with Maven`).
 
 ## Tech Stack
 * **Java:** JDK 21
@@ -48,6 +52,7 @@ The project follows the standard Maven architecture:
  ┃ ┃       ┣ 📜 Clothes.java
  ┃ ┃       ┣ 📜 Dress.java
  ┃ ┃       ┣ 📜 FileManager.java
+ ┃ ┃       ┣ 📜 Identifiable.java
  ┃ ┃       ┣ 📜 Jacket.java
  ┃ ┃       ┣ 📜 Main.java
  ┃ ┃       ┣ 📜 Pants.java
