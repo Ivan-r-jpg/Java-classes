@@ -344,12 +344,7 @@ public class ProgramTests {
         store.addNewClothes(adidas, 2);
 
         List<Clothes> sorted = store.getClothesList();
-        Comparator<Clothes> byBrand = new Comparator<Clothes>() {
-            @Override
-            public int compare(Clothes o1, Clothes o2) {
-                return o1.getBrand().compareToIgnoreCase(o2.getBrand());
-            }
-        };
+        Comparator<Clothes> byBrand = (o1, o2) -> o1.getBrand().compareToIgnoreCase(o2.getBrand());
 
         Collections.sort(sorted, byBrand);
 
@@ -371,12 +366,7 @@ public class ProgramTests {
         store.addNewClothes(medium, 4);
 
         List<Clothes> sorted = store.getClothesList();
-        Comparator<Clothes> byPrice = new Comparator<Clothes>() {
-            @Override
-            public int compare(Clothes o1, Clothes o2) {
-                return Double.compare(o1.getPrice(), o2.getPrice());
-            }
-        };
+        Comparator<Clothes> byPrice = (o1, o2) -> Double.compare(o1.getPrice(), o2.getPrice());
 
         Collections.sort(sorted, byPrice);
 
@@ -398,12 +388,8 @@ public class ProgramTests {
         store.addNewClothes(sizeM, 4);
 
         List<Clothes> sorted = store.getClothesList();
-        Comparator<Clothes> bySize = new Comparator<Clothes>() {
-            @Override
-            public int compare(Clothes o1, Clothes o2) {
-                return o1.getSize().compareTo(o2.getSize());
-            }
-        };
+        Comparator<Clothes> bySize = (o1, o2) -> o1.getSize().compareTo(o2.getSize());
+
 
         Collections.sort(sorted, bySize);
 
