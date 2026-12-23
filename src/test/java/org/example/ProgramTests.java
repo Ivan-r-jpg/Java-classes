@@ -449,4 +449,122 @@ public class ProgramTests {
         List<Clothes> nullResult = store.searchByUUID(null);
         assertTrue(nullResult.isEmpty());
     }
+
+    @Test
+    public void testUpdateExistingObject() {
+        Store store = new Store("Galileo", "вул. Незалежності 2");
+        Pants pants = new Pants("Nike", "Бавовна", Size.M, 85.0, 5, 102, "slim");
+        store.addNewClothes(pants, 5);
+
+        Pants updatedPants = (Pants) pants.copy();
+        updatedPants.setBrand("Adidas");
+        updatedPants.setPrice(110.0);
+        updatedPants.setQuantity(12);
+        updatedPants.setFit("regular");
+
+        boolean result = store.update(pants, updatedPants);
+
+        assertTrue(result);
+        assertEquals(1, store.getClothesList().size());
+        assertEquals(1, store.getQuantities().size());
+        assertEquals(updatedPants, store.getClothesList().get(0));
+        assertNotEquals(pants, store.getClothesList().get(0));
+        assertEquals(12, store.getQuantities().get(0));
+        assertEquals(pants.getUuid(), store.getClothesList().get(0).getUuid());
+    }
+
+    @Test
+    public void testUpdateNotFoundEmptyAndNull() {
+        Store emptyStore = new Store("Galileo", "вул. Незалежності 2");
+        Pants pants = new Pants("Nike", "Бавовна", Size.M, 85.0, 5, 102, "slim");
+        Shirts shirt = new Shirts("Zara", "Льон", Size.S, 70.0, 3, "Короткий", false);
+
+        assertFalse(emptyStore.update(pants, shirt));
+
+        Store store = new Store("Galileo", "вул. Незалежності 2");
+        store.addNewClothes(pants, 5);
+
+        assertFalse(store.update(shirt, pants));
+        assertFalse(store.update(null, shirt));
+        assertFalse(store.update(pants, null));
+        assertFalse(store.update(null, null));
+        assertEquals(1, store.getClothesList().size());
+        assertEquals(pants, store.getClothesList().get(0));
+    }
+
+    @Test
+    public void testDeleteExistingObject() {
+        Store store = new Store("Galileo", "вул. Незалежності 2");
+        Clothes pants = new Pants("Nike", "Бавовна", Size.M, 85.0, 5, 102, "slim");
+        Clothes shirt = new Shirts("Zara", "Льон", Size.S, 70.0, 3, "Короткий", false);
+
+        store.addNewClothes(pants, 5);
+        store.addNewClothes(shirt, 3);
+
+        boolean result = store.delete(pants);
+
+        assertTrue(result);
+        assertEquals(1, store.getClothesList().size());
+        assertEquals(1, store.getQuantities().size());
+        assertEquals(shirt, store.getClothesList().get(0));
+        assertEquals(3, store.getQuantities().get(0));
+        assertTrue(store.searchByUUID(pants.getUuid()).isEmpty());
+    }
+
+    @Test
+    public void testDeleteNotFoundEmptyAndNull() {
+        Store emptyStore = new Store("Galileo", "вул. Незалежності 2");
+        Clothes pants = new Pants("Nike", "Бавовна", Size.M, 85.0, 5, 102, "slim");
+        Clothes shirt = new Shirts("Zara", "Льон", Size.S, 70.0, 3, "Короткий", false);
+
+        assertFalse(emptyStore.delete(pants));
+
+        Store store = new Store("Galileo", "вул. Незалежності 2");
+        store.addNewClothes(pants, 5);
+
+        assertFalse(store.delete(shirt));
+        assertFalse(store.delete(null));
+        assertEquals(1, store.getClothesList().size());
+        assertEquals(1, store.getQuantities().size());
+    }
+
+    @Test
+    public void testCopyMethodAllSubclasses() {
+        Clothes[] items = new Clothes[]{
+                new Pants("Nike", "Бавовна", Size.M, 85.0, 5, 102, "slim"),
+                new Shirts("Zara", "Льон", Size.S, 70.0, 3, "Короткий", false),
+                new Dress("Mango", "Шовк", Size.S, 240.0, 2, 65, "Синій", 90, 86),
+                new Jacket("Adidas", "Нейлон", Size.XL, 200.0, 2, "Вітровка", true)
+        };
+
+        for (Clothes original : items) {
+            Clothes copied = original.copy();
+            assertNotSame(original, copied);
+            assertEquals(original, copied);
+            assertEquals(original.getUuid(), copied.getUuid());
+
+            copied.setPrice(999.0);
+            assertNotEquals(original.getPrice(), copied.getPrice());
+        }
+    }
+
+    @Test
+    public void testStoreReturnsDeepCopies() {
+        Store store = new Store("Galileo", "вул. Незалежності 2");
+        Clothes pants = new Pants("Nike", "Бавовна", Size.M, 85.0, 5, 102, "slim");
+        store.addNewClothes(pants, 5);
+
+        Clothes fromList = store.getClothesList().get(0);
+        fromList.setBrand("Changed");
+        fromList.setPrice(1.0);
+
+        Clothes fromSearch = store.searchByUUID(pants.getUuid()).get(0);
+        fromSearch.setQuantity(999);
+
+        Clothes stored = store.getClothesList().get(0);
+        assertEquals("Nike", stored.getBrand());
+        assertEquals(85.0, stored.getPrice());
+        assertEquals(5, stored.getQuantity());
+        assertEquals(5, store.getQuantities().get(0));
+    }
 }
