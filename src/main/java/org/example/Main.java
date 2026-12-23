@@ -26,9 +26,11 @@ public class Main {
             System.out.println("\nЛаскаво просимо у меню програми (Оберіть одну з наступних дій):" +
                     "\n1 - Пошук об’єкта;" +
                     "\n2 - Створити новий об'єкт;" +
-                    "\n3 - Вивести інформацію про всі об'єкти;" +
-                    "\n4 - Вивести відсортовану інформацію про всі товари;" +
-                    "\n5 - Завершити роботу.\n");
+                    "\n3 - Модифікувати об'єкт;" +
+                    "\n4 - Видалити об'єкт;" +
+                    "\n5 - Вивести інформацію про всі об'єкти;" +
+                    "\n6 - Вивести відсортовану інформацію про всі товари;" +
+                    "\n7 - Завершити роботу.\n");
             System.out.print("-> Введіть ваш вибір: ");
             String choice = sc.nextLine().trim();
             while (choice.trim().isEmpty()) {
@@ -175,18 +177,24 @@ public class Main {
                     }
                     break;
                 case "3":
-                    System.out.println(store);
+                    printUpdateMenu(sc, store);
                     break;
                 case "4":
-                    printSortSubMenu(sc, store);
+                    printDelete(sc, store);
                     break;
                 case "5":
+                    System.out.println(store);
+                    break;
+                case "6":
+                    printSortSubMenu(sc, store);
+                    break;
+                case "7":
                     FileManager.saveToJson(store.getClothesList(), FILE_NAME);
                     System.out.println("\n[УВАГА] - Завершення роботи програми...");
                     isProgramRunning = false;
                     break;
                 default:
-                    System.out.println("\n[УВАГА] - Оберіть один із варіантів виконання програми! (1 або 2 або 3 або 4 або 5)");
+                    System.out.println("\n[УВАГА] - Оберіть один із варіантів виконання програми!");
                     break;
             }
         }
@@ -374,6 +382,243 @@ public class Main {
                 System.out.println("\nРЕЗУЛЬТАТИ СОРТУВАННЯ:");
                 printSorted(sortedList);
             }
+
+
+        }
+    }
+
+    private static void printUpdateMenu(Scanner sc, Store store) {
+        if (store.getClothesList().isEmpty()) {
+            System.out.println("\n[УВАГА] - Список товарів зараз порожній, нічого поки змінювати!");
+            return;
+        }
+
+        System.out.print("\nВведіть ідентифікатор об'єкта (UUID), який ви бажаєте змінити: ");
+        String str = sc.nextLine().trim();
+        while (str.isEmpty()) {
+            System.out.print("\n[УВАГА] - Ви ввели порожній рядок!\n\nВведіть ще раз UUID одягу: ");
+            str = sc.nextLine().trim();
+        }
+
+        UUID uuid;
+        try {
+            uuid = UUID.fromString(str);
+        } catch (IllegalArgumentException e) {
+            System.out.println("\n[ПОМИЛКА] - Введено неправильний формат (Формат: xxxxxxxx-xxxx-Mxxx-Nxxx-xxxxxxxxxxxx)!");
+            return;
+        }
+
+        List<Clothes> foundList = store.searchByUUID(uuid);
+        if (foundList.isEmpty()) {
+            System.out.println("\n[УВАГА] - Об'єкт із таким UUID не знайдено!");
+            return;
+        }
+
+        printResult(foundList);
+        Clothes clothes = foundList.get(0);
+
+        boolean isUpdateMenuRunning = true;
+        while (isUpdateMenuRunning) {
+            System.out.print("\nОберіть, що бажаєте змінити в одязі типу " + clothes.getClass().getSimpleName()
+                    + " під брендом " + clothes.getBrand() + ":"
+                    + "\n1 - Змінити бренд;"
+                    + "\n2 - Змінити розмір;"
+                    + "\n3 - Змінити ціну ($);"
+                    + "\n4 - Змінити матеріал;"
+                    + "\n5 - Змінити кількість на складі;");
+
+            switch (clothes.getClass().getSimpleName()) {
+                case "Pants":
+                    System.out.print("\n6 - Змінити довжину штанів (см);"
+                            + "\n7 - Змінити тип крою;");
+                    break;
+                case "Shirts":
+                    System.out.print("\n6 - Змінити тип рукава;"
+                            + "\n7 - Змінити наявність коміра;");
+                    break;
+                case "Dress":
+                    System.out.print("\n6 - Змінити колір сукні;"
+                            + "\n7 - Змінити обхват талії (см);"
+                            + "\n8 - Змінити обхват стегон (см);"
+                            + "\n9 - Змінити обхват грудей (см);");
+                    break;
+                case "Jacket":
+                    System.out.print("\n6 - Змінити тип куртки;"
+                            + "\n7 - Змінити наявність манжети;");
+                    break;
+            }
+            System.out.println("\n0 - Вийти до головного меню.\n");
+            System.out.print("-> Введіть ваш вибір: ");
+            String choice = sc.nextLine().trim();
+
+            if (choice.equals("0")) {
+                System.out.println("\n[ПОВІДОМЛЕННЯ] - Вихід у головне меню...");
+                isUpdateMenuRunning = false;
+                continue;
+            }
+
+            Clothes updatedClothes = clothes.copy();
+
+            try {
+                boolean isChanged = updateBase(choice, sc, updatedClothes)
+                        || updateSpecific(choice, sc, updatedClothes);
+
+                if (isChanged) {
+                    if (store.update(clothes, updatedClothes)) {
+                        clothes = updatedClothes;
+                        System.out.println("\n[УСПІХ] - Об'єкт успішно оновлено!");
+                    } else {
+                        System.out.println("\n[ПОМИЛКА] - Не вдалося оновити об'єкт у магазині!");
+                    }
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("\n[ПОМИЛКА] - Введено нечислове значення!");
+            } catch (IllegalArgumentException e) {
+                System.out.println("\n[ПОМИЛКА] - " + e.getMessage());
+            }
+        }
+    }
+
+    private static boolean updateBase(String choice, Scanner sc, Clothes clothes) {
+        switch (choice) {
+            case "1":
+                System.out.print("\nВведіть нове значення для бренду: ");
+                clothes.setBrand(sc.nextLine().trim());
+                return true;
+            case "2":
+                System.out.print("\nВведіть нове значення для розміру (" + Arrays.toString(Size.values()) + "): ");
+                clothes.setSize(Size.valueOf(sc.nextLine().trim().toUpperCase()));
+                return true;
+            case "3":
+                System.out.print("\nВведіть нове значення для ціни ($): ");
+                clothes.setPrice(Double.parseDouble(sc.nextLine().trim()));
+                return true;
+            case "4":
+                System.out.print("\nВведіть нове значення для матеріалу: ");
+                clothes.setMaterial(sc.nextLine().trim());
+                return true;
+            case "5":
+                System.out.print("\nВведіть нове значення для кількості на складі: ");
+                clothes.setQuantity(Integer.parseInt(sc.nextLine().trim()));
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    private static boolean updateSpecific(String choice, Scanner sc, Clothes clothes) {
+        switch (clothes.getClass().getSimpleName()) {
+            case "Pants":
+                switch (choice) {
+                    case "6":
+                        System.out.print("\nВведіть нову довжину штанів (см): ");
+                        ((Pants) clothes).setLength(Double.parseDouble(sc.nextLine().trim()));
+                        return true;
+                    case "7":
+                        System.out.print("\nВведіть новий тип крою: ");
+                        ((Pants) clothes).setFit(sc.nextLine().trim());
+                        return true;
+                }
+                break;
+            case "Shirts":
+                switch (choice) {
+                    case "6":
+                        System.out.print("\nВведіть новий тип рукава: ");
+                        ((Shirts) clothes).setSleeveType(sc.nextLine().trim());
+                        return true;
+                    case "7":
+                        System.out.print("\nЧи є комір? (так / ні): ");
+                        ((Shirts) clothes).setHasCollar(readYesNo(sc));
+                        return true;
+                }
+                break;
+            case "Dress":
+                switch (choice) {
+                    case "6":
+                        System.out.print("\nВведіть новий колір сукні: ");
+                        ((Dress) clothes).setDressColor(sc.nextLine().trim());
+                        return true;
+                    case "7":
+                        System.out.print("\nВведіть новий обхват талії (см): ");
+                        ((Dress) clothes).setWaistCircumference(Double.parseDouble(sc.nextLine().trim()));
+                        return true;
+                    case "8":
+                        System.out.print("\nВведіть новий обхват стегон (см): ");
+                        ((Dress) clothes).setHipCircumference(Double.parseDouble(sc.nextLine().trim()));
+                        return true;
+                    case "9":
+                        System.out.print("\nВведіть новий обхват грудей (см): ");
+                        ((Dress) clothes).setChestCircumference(Double.parseDouble(sc.nextLine().trim()));
+                        return true;
+                }
+                break;
+            case "Jacket":
+                switch (choice) {
+                    case "6":
+                        System.out.print("\nВведіть новий тип куртки: ");
+                        ((Jacket) clothes).setJacketType(sc.nextLine().trim());
+                        return true;
+                    case "7":
+                        System.out.print("\nЧи є манжет? (так / ні): ");
+                        ((Jacket) clothes).setHasCuff(readYesNo(sc));
+                        return true;
+                }
+                break;
+        }
+        System.out.println("\n[УВАГА] - Оберіть коректний пункт меню!");
+        return false;
+    }
+
+    private static void printDelete(Scanner sc, Store store) {
+        if (store.getClothesList().isEmpty()) {
+            System.out.println("\n[УВАГА] - Список товарів зараз порожній, нічого видаляти!");
+            return;
+        }
+
+        System.out.print("\nВведіть ідентифікатор об'єкта (UUID), який ви бажаєте видалити: ");
+        String str = sc.nextLine().trim();
+        while (str.isEmpty()) {
+            System.out.print("\n[УВАГА] - Ви ввели порожній рядок!\n\nВведіть ще раз UUID одягу: ");
+            str = sc.nextLine().trim();
+        }
+
+        UUID uuid;
+        try {
+            uuid = UUID.fromString(str);
+        } catch (IllegalArgumentException e) {
+            System.out.println("\n[ПОМИЛКА] - Введено неправильний формат (Формат: xxxxxxxx-xxxx-Mxxx-Nxxx-xxxxxxxxxxxx)!");
+            return;
+        }
+
+        List<Clothes> foundList = store.searchByUUID(uuid);
+        if (foundList.isEmpty()) {
+            System.out.println("\n[УВАГА] - Об'єкт із таким UUID не знайдено!");
+            return;
+        }
+
+        printResult(foundList);
+        Clothes target = foundList.get(0);
+
+        boolean isConfirmed = false;
+        boolean isValidAnswer = false;
+        while (!isValidAnswer) {
+            try {
+                System.out.print("\nВи впевнені, що бажаєте видалити цей об'єкт? (так / ні): ");
+                isConfirmed = readYesNo(sc);
+                isValidAnswer = true;
+            } catch (IllegalArgumentException e) {
+                System.out.println("\n[ПОМИЛКА] - " + e.getMessage());
+            }
+        }
+
+        if (isConfirmed) {
+            if (store.delete(target)) {
+                System.out.println("\n[УСПІХ] - Об'єкт успішно видалено з магазину!");
+            } else {
+                System.out.println("\n[ПОМИЛКА] - Не вдалося видалити об'єкт!");
+            }
+        } else {
+            System.out.println("\n[ПОВІДОМЛЕННЯ] - Видалення скасовано.");
         }
     }
 }
