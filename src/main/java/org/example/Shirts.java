@@ -46,6 +46,14 @@ public class Shirts extends Clothes {
     }
 
     /**
+     * Перевизначений метод, що потрібен для створення копії об'єкта.
+     * @return копія об'єкта типу Clothes
+     */
+    @Override
+    public Clothes copy() {
+        return new Shirts(this);
+    }
+    /**
      * Гетер для отримання типу рукава.
      * @return this.sleeveType
      */

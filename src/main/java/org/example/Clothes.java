@@ -64,6 +64,11 @@ public abstract class Clothes implements Comparable<Clothes>, Identifiable {
     }
 
     /**
+     * Абстрактний метод для створення копій, що реалізовують всі нащадки.
+     */
+    public abstract Clothes copy();
+
+    /**
      * Гетер для повернення значення ціни об'єкта.
      * @return this.price
      */

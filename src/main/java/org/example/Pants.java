@@ -53,6 +53,14 @@ public class Pants extends Clothes {
     }
 
     /**
+     * Перевизначений метод, що потрібен для створення копії об'єкта.
+     * @return копія об'єкта типу Pants
+     */
+    @Override
+    public Clothes copy() {
+        return new Pants(this);
+    }
+    /**
      * Сетер для встановлення довжини штанів.
      * @param length довжина штанів
      * @throws IllegalArgumentException Якщо внесено значення довжини рівне або менше нуля

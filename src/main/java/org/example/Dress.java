@@ -54,6 +54,15 @@ public class Dress extends Clothes{
     }
 
     /**
+     * Перевизначений метод, що потрібен для створення копії об'єкта.
+     * @return копія об'єкта типу Dress
+     */
+    @Override
+    public Clothes copy() {
+        return new Dress(this);
+    }
+
+    /**
      * Гетер для отримання значення параметра обхвату талії.
      * @return this.waistCircumference
      */

@@ -45,6 +45,15 @@ public class Jacket extends Clothes {
     }
 
     /**
+     * Перевизначений метод, що потрібен для створення копії об'єкта.
+     * @return копія об'єкта типу Jacket
+     */
+    @Override
+    public Clothes copy() {
+        return new Jacket(this);
+    }
+
+    /**
      * Гетер для отримання значення параметра типу куртки.
      * @return this.jacketType
      */
