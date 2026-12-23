@@ -83,7 +83,11 @@ public class Store {
      * @return копія списку одягу
      */
     public List<Clothes> getClothesList() {
-        return new ArrayList<Clothes>(this.clothesArrayList);
+        List<Clothes> copyList = new ArrayList<Clothes>();
+        for(Clothes item : this.clothesArrayList) {
+            copyList.add(item.copy());
+        }
+        return copyList;
     }
 
     /**
@@ -183,6 +187,43 @@ public class Store {
     }
 
     /**
+     * Метод для оновлення атрибутів одягу.
+     * @param oldObject старий об'єкт
+     * @param newObject оновлений об'єкт
+     * @return true або false в залежності, від того чи вдалося оновити об'єкт
+     */
+    public boolean update(Clothes oldObject, Clothes newObject) {
+        if (oldObject == null || newObject == null || clothesArrayList.isEmpty()) {
+            return false;
+        }
+        int index = clothesArrayList.indexOf(oldObject);
+        if(index == -1) {
+            return false;
+        }
+        clothesArrayList.set(index, newObject);
+        quantities.set(index, newObject.getQuantity());
+        return true;
+    }
+
+    /**є
+     * Метод для видалення одягу.
+     * @param object об'єкт для видалення
+     * @return true або false в залежності, від того чи вдалося видалити об'єкт
+     */
+    public boolean delete(Clothes object) {
+        if (object == null || clothesArrayList.isEmpty()) {
+            return false;
+        }
+        int index = clothesArrayList.indexOf(object);
+        if (index == -1) {
+            return false;
+        }
+        clothesArrayList.remove(index);
+        quantities.remove(index);
+        return true;
+    }
+
+    /**
      * Перевизначений метод toString().
      * Повертає опис всіх товарів, що знаходяться на магазині.
      * @return String
@@ -228,4 +269,5 @@ public class Store {
                 && Objects.equals(clothesArrayList, store.clothesArrayList)
                 && Objects.equals(quantities, store.quantities);
     }
+
 }
