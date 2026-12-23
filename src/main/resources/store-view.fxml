@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="522.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.StoreController">
+   <children>
+      <VBox layoutX="16.0" layoutY="58.0" prefHeight="413.0" prefWidth="564.0" spacing="10.0">
+         <children>
+            <Label text="Додати новий товар:" />
+            <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+               <children>
+                  <ComboBox fx:id="typeComboBox" prefWidth="150.0" promptText="Тип одягу" />
+                  <TextField fx:id="brandField" promptText="Бренд" />
+                  <TextField fx:id="materialField" promptText="Матеріал" />
+               </children>
+            </HBox>
+            <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+               <children>
+                  <ComboBox fx:id="sizeComboBox" prefWidth="150.0" promptText="Розмір" />
+                  <TextField fx:id="priceField" promptText="Ціна ($)" />
+                  <TextField fx:id="quantityField" promptText="Кількість" />
+                  <Button mnemonicParsing="false" onAction="#onAddClick" text="Додати" />
+               </children>
+            </HBox>
+            <Label fx:id="statusLabel" text="Label" />
+            <Label text="Колекція товарів (коротко):" />
+            <ListView fx:id="clothesListView" prefHeight="200.0" prefWidth="200.0" />
+            <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+               <children>
+                  <TextField fx:id="uuidSearchField" promptText="Введіть UUID..." />
+                  <Button mnemonicParsing="false" onAction="#onSearchClick" text="Знайти" />
+               </children>
+            </HBox>
+            <TextArea fx:id="resultArea" prefHeight="200.0" prefWidth="200.0" />
+         </children>
+         <padding>
+            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+         </padding>
+      </VBox>
+   </children>
+</AnchorPane>
