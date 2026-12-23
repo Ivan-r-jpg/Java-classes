@@ -130,7 +130,7 @@ public class Store {
         List<Clothes> results = new ArrayList<Clothes>();
         for (Clothes item : this.clothesArrayList) {
             if (item.getBrand().equalsIgnoreCase(brand)) {
-                results.add(item);
+                results.add(item.copy());
             }
         }
         return results;
@@ -145,7 +145,7 @@ public class Store {
         List<Clothes> results = new ArrayList<Clothes>();
         for (Clothes item : this.clothesArrayList) {
             if (item.getSize() == size) {
-                results.add(item);
+                results.add(item.copy());
             }
         }
         return results;
@@ -161,7 +161,7 @@ public class Store {
         List<Clothes> results = new ArrayList<Clothes>();
         for (Clothes item : this.clothesArrayList) {
             if (item.getPrice() >= minPrice && item.getPrice() <= maxPrice) {
-                results.add(item);
+                results.add(item.copy());
             }
         }
         return results;
@@ -179,7 +179,7 @@ public class Store {
         }
         for(Clothes item : this.clothesArrayList) {
             if (item.getUuid().equals(uuid)) {
-                results.add(item);
+                results.add(item.copy());
                 break;
             }
         }
