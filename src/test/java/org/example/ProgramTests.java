@@ -21,24 +21,24 @@ public class ProgramTests {
     @Test
     public void setterExceptionTest() {
         Clothes clothes = new Pants("Nike", "Бавовна", Size.M, 100, 5, 100, "regular");
-        assertThrows(IllegalArgumentException.class, () -> clothes.setBrand(null));
+        assertThrows(InvalidFieldValueException.class, () -> clothes.setBrand(null));
     }
 
     @Test
     public void constructorExceptionTest() {
-        IllegalArgumentException exMaterial = assertThrows(IllegalArgumentException.class, () ->
+        InvalidFieldValueException exMaterial = assertThrows(InvalidFieldValueException.class, () ->
                 new Pants("Zoho", null, null, -2, -10, 100, "regular"));
         assertEquals("Поле material має бути заповненим!", exMaterial.getMessage());
 
-        IllegalArgumentException exSize = assertThrows(IllegalArgumentException.class, () ->
+        InvalidFieldValueException exSize = assertThrows(InvalidFieldValueException.class, () ->
                 new Pants("Zoho", "Синтетика", null, -2, -10, 100, "regular"));
         assertEquals("Поле size має бути заповненим!", exSize.getMessage());
 
-        IllegalArgumentException exPrice = assertThrows(IllegalArgumentException.class, () ->
+        InvalidFieldValueException exPrice = assertThrows(InvalidFieldValueException.class, () ->
                 new Pants("Zoho", "Синтетика", Size.S, -2, -10, 100, "regular"));
         assertEquals("Ціна не може бути менше нуля!", exPrice.getMessage());
 
-        IllegalArgumentException exQuantity = assertThrows(IllegalArgumentException.class, () ->
+        InvalidFieldValueException exQuantity = assertThrows(InvalidFieldValueException.class, () ->
                 new Pants("Zoho", "Синтетика", Size.S, 25, -10, 100, "regular"));
         assertEquals("Кількість товару не може бути менше нуля!", exQuantity.getMessage());
     }
@@ -98,30 +98,29 @@ public class ProgramTests {
 
     @Test
     public void derivedClassesExceptionTest() {
-        assertThrows(IllegalArgumentException.class, () ->
+        assertThrows(InvalidFieldValueException.class, () ->
                 new Pants("Levi's", "Джинс", Size.L, 120, 5, -10, "slim"));
-        assertThrows(IllegalArgumentException.class, () ->
+        assertThrows(InvalidFieldValueException.class, () ->
                 new Pants("Levi's", "Джинс", Size.L, 120, 5, 100, "   "));
 
-        assertThrows(IllegalArgumentException.class, () ->
+        assertThrows(InvalidFieldValueException.class, () ->
                 new Shirts("Zara", "Бавовна", Size.M, 60, 8, "", true));
 
-        assertThrows(IllegalArgumentException.class, () ->
+        assertThrows(InvalidFieldValueException.class, () ->
                 new Dress("Gucci", "Шовк", Size.S, 300, 2, 0,
                         "Червоний", 92.0, 88.0));
-        assertThrows(IllegalArgumentException.class, () ->
+        assertThrows(InvalidFieldValueException.class, () ->
                 new Dress("Gucci", "Шовк", Size.S, 300, 2, 65.0,
                         "   ", 92.0, 88.0));
-        assertThrows(IllegalArgumentException.class, () ->
+        assertThrows(InvalidFieldValueException.class, () ->
                 new Dress("Gucci", "Шовк", Size.S, 300, 2, 65.0,
                         "Червоний", -5, 88.0));
-        assertThrows(IllegalArgumentException.class, () ->
+        assertThrows(InvalidFieldValueException.class, () ->
                 new Dress("Gucci", "Шовк", Size.S, 300, 2, 65.0,
                         "Червоний", 92.0, 0));
-
-        assertThrows(IllegalArgumentException.class, () ->
+        assertThrows(InvalidFieldValueException.class, () ->
                 new Jacket("The North Face", "Нейлон", Size.XL, 250, 4, "", true));
-        assertThrows(IllegalArgumentException.class, () ->
+        assertThrows(InvalidFieldValueException.class, () ->
                 new Jacket("The North Face", "Нейлон", Size.XL, 250, 4, null, false));
     }
 
@@ -155,10 +154,10 @@ public class ProgramTests {
 
     @Test
     public void testStoreInvalidNameAndAddress() {
-        assertThrows(IllegalArgumentException.class, () -> new Store("", "Адреса"));
-        assertThrows(IllegalArgumentException.class, () -> new Store(null, "Адреса"));
-        assertThrows(IllegalArgumentException.class, () -> new Store("Galileo", "   "));
-        assertThrows(IllegalArgumentException.class, () -> new Store("Galileo", null));
+        assertThrows(InvalidFieldValueException.class, () -> new Store("", "Адреса"));
+        assertThrows(InvalidFieldValueException.class, () -> new Store(null, "Адреса"));
+        assertThrows(InvalidFieldValueException.class, () -> new Store("Galileo", "   "));
+        assertThrows(InvalidFieldValueException.class, () -> new Store("Galileo", null));
     }
 
     @Test
@@ -195,9 +194,9 @@ public class ProgramTests {
         Store store = new Store("Galileo", "вул. Незалежності 2");
         Clothes item = new Pants("Nike", "Бавовна", Size.M, 85.0, 5, 102, "slim");
 
-        assertThrows(IllegalArgumentException.class, () -> store.addNewClothes(null, 5));
-        assertThrows(IllegalArgumentException.class, () -> store.addNewClothes(item, 0));
-        assertThrows(IllegalArgumentException.class, () -> store.addNewClothes(item, -3));
+        assertThrows(InvalidFieldValueException.class, () -> store.addNewClothes(null, 5));
+        assertThrows(InvalidFieldValueException.class, () -> store.addNewClothes(item, 0));
+        assertThrows(InvalidFieldValueException.class, () -> store.addNewClothes(item, -3));
     }
 
     @Test
@@ -479,12 +478,12 @@ public class ProgramTests {
         Pants pants = new Pants("Nike", "Бавовна", Size.M, 85.0, 5, 102, "slim");
         Shirts shirt = new Shirts("Zara", "Льон", Size.S, 70.0, 3, "Короткий", false);
 
-        assertFalse(emptyStore.update(pants, shirt));
+        assertThrows(ObjectNotFoundException.class, () -> emptyStore.update(pants, shirt));
 
         Store store = new Store("Galileo", "вул. Незалежності 2");
         store.addNewClothes(pants, 5);
 
-        assertFalse(store.update(shirt, pants));
+        assertThrows(ObjectNotFoundException.class, () -> store.update(shirt, pants));
         assertFalse(store.update(null, shirt));
         assertFalse(store.update(pants, null));
         assertFalse(store.update(null, null));
@@ -517,12 +516,12 @@ public class ProgramTests {
         Clothes pants = new Pants("Nike", "Бавовна", Size.M, 85.0, 5, 102, "slim");
         Clothes shirt = new Shirts("Zara", "Льон", Size.S, 70.0, 3, "Короткий", false);
 
-        assertFalse(emptyStore.delete(pants));
+        assertThrows(ObjectNotFoundException.class, () -> emptyStore.delete(pants));
 
         Store store = new Store("Galileo", "вул. Незалежності 2");
         store.addNewClothes(pants, 5);
 
-        assertFalse(store.delete(shirt));
+        assertThrows(ObjectNotFoundException.class, () -> store.delete(shirt));
         assertFalse(store.delete(null));
         assertEquals(1, store.getClothesList().size());
         assertEquals(1, store.getQuantities().size());
