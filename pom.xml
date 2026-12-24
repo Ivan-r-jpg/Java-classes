@@ -5,8 +5,8 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>org.example</groupId>
-    <artifactId>lab.17</artifactId>
-    <version>4.0</version>
+    <artifactId>lab.18</artifactId>
+    <version>4.1</version>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>
@@ -24,6 +24,11 @@
             <groupId>com.google.code.gson</groupId>
             <artifactId>gson</artifactId>
             <version>2.9.0</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.qos.logback</groupId>
+            <artifactId>logback-classic</artifactId>
+            <version>1.6.10</version>
         </dependency>
     </dependencies>
     <build>

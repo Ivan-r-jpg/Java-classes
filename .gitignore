@@ -44,3 +44,4 @@ build/
 
 /src/main/resources/META-INF/
 /db.properties
+/logs/app.log
