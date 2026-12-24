@@ -73,11 +73,11 @@ public class Dress extends Clothes{
     /**
      * Сетер для встановлення значення параметра обхвату талії.
      * @param waistCircumference обхват талії сукні
-     * @throws IllegalArgumentException Якщо передане значення дорівнює або менше нуля
+     * @throws InvalidFieldValueException Якщо передане значення дорівнює або менше нуля
      */
     public void setWaistCircumference(double waistCircumference) {
         if(waistCircumference <= 0) {
-            throw new IllegalArgumentException("Поле waistCircumference не може бути менше або дорівнювати нулю!");
+            throw new InvalidFieldValueException("Поле waistCircumference не може бути менше або дорівнювати нулю!");
         }
         this.waistCircumference = waistCircumference;
     }
@@ -93,11 +93,11 @@ public class Dress extends Clothes{
     /**
      * Сетер для встановлення значення кольору сукні.
      * @param dressColor колір сукні
-     * @throws IllegalArgumentException Якщо передано null-значення або порожній рядок
+     * @throws InvalidFieldValueException Якщо передано null-значення або порожній рядок
      */
     public void setDressColor(String dressColor) {
         if(dressColor == null || dressColor.trim().isEmpty()) {
-            throw new IllegalArgumentException("Поле dressColor має бути заповненим!");
+            throw new InvalidFieldValueException("Поле dressColor має бути заповненим!");
         }
         this.dressColor = dressColor;
     }
@@ -113,11 +113,11 @@ public class Dress extends Clothes{
     /**
      * Сетер для встановлення значення параметра обхвату стегон.
      * @param hipCircumference обхват стегон сукні
-     * @throws IllegalArgumentException Якщо передане значення дорівнює або менше нуля
+     * @throws InvalidFieldValueException Якщо передане значення дорівнює або менше нуля
      */
     public void setHipCircumference(double hipCircumference) {
         if(hipCircumference <= 0) {
-            throw new IllegalArgumentException("Поле hipCircumference не може бути менше або дорівнювати нулю!");
+            throw new InvalidFieldValueException("Поле hipCircumference не може бути менше або дорівнювати нулю!");
         }
         this.hipCircumference = hipCircumference;
     }
@@ -133,11 +133,11 @@ public class Dress extends Clothes{
     /**
      * Сетер для встановлення значення параметра обхвату грудей.
      * @param chestCircumference обхват грудей сукні
-     * @throws IllegalArgumentException Якщо передане значення дорівнює або менше нуля
+     * @throws InvalidFieldValueException Якщо передане значення дорівнює або менше нуля
      */
     public void setChestCircumference(double chestCircumference) {
         if(chestCircumference <= 0) {
-            throw new IllegalArgumentException("Поле chestCircumference не може бути менше або дорівнювати нулю!");
+            throw new InvalidFieldValueException("Поле chestCircumference не може бути менше або дорівнювати нулю!");
         }
         this.chestCircumference = chestCircumference;
     }

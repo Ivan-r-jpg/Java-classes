@@ -64,11 +64,11 @@ public class Jacket extends Clothes {
     /**
      * Сетер для встановлення значення параметра типу куртки.
      * @param jacketType тип куртки
-     * @throws IllegalArgumentException Якщо передано null-значення або порожній рядок
+     * @throws InvalidFieldValueException Якщо передано null-значення або порожній рядок
      */
     public void setJacketType(String jacketType) {
         if(jacketType == null || jacketType.trim().isEmpty()) {
-            throw new IllegalArgumentException("Поле jacketType має бути заповненим!");
+            throw new InvalidFieldValueException("Поле jacketType має бути заповненим!");
         }
         this.jacketType = jacketType;
     }

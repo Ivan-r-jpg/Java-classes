@@ -41,11 +41,11 @@ public class Store {
     /**
      * Сетер для встановлення значення назви магазину.
      * @param name назва магазину
-     * @throws IllegalArgumentException Якщо передано null-значення або порожній рядок
+     * @throws InvalidFieldValueException Якщо передано null-значення або порожній рядок
      */
     public void setStoreName(String name) {
         if (name == null || name.trim().isEmpty()) {
-            throw new IllegalArgumentException("Поле storeName об'єкту Store має бути заповненим!");
+            throw new InvalidFieldValueException("Поле storeName об'єкту Store має бути заповненим!");
         }
         this.storeName = name;
     }
@@ -61,11 +61,11 @@ public class Store {
     /**
      * Сетер для встановлення значення адреси магазину.
      * @param address адреса магазину
-     * @throws IllegalArgumentException Якщо передано null-значення або порожній рядок
+     * @throws InvalidFieldValueException Якщо передано null-значення або порожній рядок
      */
     public void setStoreAddress(String address) {
         if (address == null || address.trim().isEmpty()) {
-            throw new IllegalArgumentException("Поле storeAddress об'єкту Store має бути заповненим!");
+            throw new InvalidFieldValueException("Поле storeAddress об'єкту Store має бути заповненим!");
         }
         this.storeAddress = address;
     }
@@ -102,11 +102,11 @@ public class Store {
      * Метод, що необхідний для додавання одягу до колекції.
      * @param cl об'єкт типу Clothes
      * @param quantity к-сть даного одягу на складі
-     * @throws IllegalArgumentException Якщо передано порожній об'єкт або quantity менше нуля
+     * @throws InvalidFieldValueException Якщо передано порожній об'єкт або quantity менше нуля
      */
     public void addNewClothes(Clothes cl, int quantity) {
         if (cl == null || quantity <= 0) {
-            throw new IllegalArgumentException("Неможливо додати дану позицію, тому що передано неправильні параметри!");
+            throw new InvalidFieldValueException("Неможливо додати дану позицію, тому що передано неправильні параметри!");
         }
         for (int i = 0; i < clothesArrayList.size(); i++) {
             if (clothesArrayList.get(i).equals(cl)) {
@@ -191,32 +191,34 @@ public class Store {
      * @param oldObject старий об'єкт
      * @param newObject оновлений об'єкт
      * @return true або false в залежності, від того чи вдалося оновити об'єкт
+     * @throws ObjectNotFoundException Якщо не вдалося знайти старий об'єкт
      */
     public boolean update(Clothes oldObject, Clothes newObject) {
-        if (oldObject == null || newObject == null || clothesArrayList.isEmpty()) {
+        if (oldObject == null || newObject == null) {
             return false;
         }
         int index = clothesArrayList.indexOf(oldObject);
         if(index == -1) {
-            return false;
+            throw new ObjectNotFoundException("Такого одягу знайти не вдалося!");
         }
         clothesArrayList.set(index, newObject);
         quantities.set(index, newObject.getQuantity());
         return true;
     }
 
-    /**є
+    /**
      * Метод для видалення одягу.
      * @param object об'єкт для видалення
      * @return true або false в залежності, від того чи вдалося видалити об'єкт
+     * @throws ObjectNotFoundException Якщо не вдалося знайти об'єкт
      */
     public boolean delete(Clothes object) {
-        if (object == null || clothesArrayList.isEmpty()) {
+        if (object == null) {
             return false;
         }
         int index = clothesArrayList.indexOf(object);
         if (index == -1) {
-            return false;
+            throw new ObjectNotFoundException("Такого одягу знайти не вдалося!");
         }
         clothesArrayList.remove(index);
         quantities.remove(index);

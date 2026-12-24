@@ -60,14 +60,15 @@ public class Pants extends Clothes {
     public Clothes copy() {
         return new Pants(this);
     }
+
     /**
      * Сетер для встановлення довжини штанів.
      * @param length довжина штанів
-     * @throws IllegalArgumentException Якщо внесено значення довжини рівне або менше нуля
+     * @throws InvalidFieldValueException Якщо внесено значення довжини рівне або менше нуля
      */
     public void setLength(double length) {
         if(length <= 0){
-            throw new IllegalArgumentException("Довжина штанів не може дорівнювати або бути менше нуля!");
+            throw new InvalidFieldValueException("Довжина штанів не може дорівнювати або бути менше нуля!");
         }
         this.length = length;
     }
@@ -83,11 +84,11 @@ public class Pants extends Clothes {
     /**
      * Сетер для встановлення типу крою штанів
      * @param fit крій штанів
-     * @throws IllegalArgumentException Якщо внесено null-значення або порожній рядок
+     * @throws InvalidFieldValueException Якщо внесено null-значення або порожній рядок
      */
     public void setFit(String fit) {
         if(fit == null || fit.trim().isEmpty()){
-            throw new IllegalArgumentException("Поле fit має бути заповненим!");
+            throw new InvalidFieldValueException("Поле fit має бути заповненим!");
         }
         this.fit = fit;
     }

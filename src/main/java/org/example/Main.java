@@ -1,5 +1,8 @@
 package org.example;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import java.util.*;
 
 /**
@@ -7,12 +10,15 @@ import java.util.*;
  * Містить метод main().
  */
 public class Main {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(Main.class);
     /**
      * Метод main() виконує функцію консольного меню програми.
      *
      * @param args
      */
     public static void main(String[] args) {
+        LOGGER.info("Початок роботи програми");
         Scanner sc = new Scanner(System.in);
         boolean status = false;
         boolean isProgramRunning = true;
@@ -68,16 +74,25 @@ public class Main {
                                         System.out.print("Вкажіть крій штанів (наприклад, slim, regular, wide): ");
                                         String fit = sc.nextLine();
 
-                                        store.addNewClothes(new Pants(base.brand, base.material, base.size, base.price, base.quantity,
-                                                length, fit), base.quantity);
+                                        Pants newPants = new Pants(base.brand, base.material, base.size, base.price, base.quantity,
+                                                length, fit);
+
+                                        store.addNewClothes(newPants, base.quantity);
                                         System.out.println("\n[УВАГА] - Об'єкт класу Pants успішно створено!");
                                         status = true;
+                                        LOGGER.info("Об'єкт типу {} з UUID: {} - успішно створено", newPants.getClass().getSimpleName(), newPants.getUuid());
                                     } catch (NullPointerException e) {
                                         System.out.println("\n[ПОМИЛКА] - Введено значення null у поле об'єкта!");
+                                        LOGGER.warn("Введено значення null у поле об'єкта");
                                     } catch (NumberFormatException e) {
                                         System.out.println("\n[ПОМИЛКА] - Введено нечислове значення!");
+                                        LOGGER.warn("Введено нечислове значення");
                                     } catch (IllegalArgumentException e) {
                                         System.out.println("\n[ПОМИЛКА] - " + e.getMessage());
+                                        LOGGER.warn("{}", e.getMessage());
+                                    } catch (InvalidFieldValueException e) {
+                                        System.out.println("\n[ПОМИЛКА] - " + e.getMessage());
+                                        LOGGER.warn("{}", e.getMessage());
                                     }
                                 }
                                 break;
@@ -92,17 +107,27 @@ public class Main {
                                         System.out.print("Чи є комір? (так / ні): ");
                                         boolean hasCollar = readYesNo(sc);
 
-                                        store.addNewClothes(new Shirts(base.brand, base.material, base.size, base.price, base.quantity,
-                                                sleeveType, hasCollar), base.quantity);
+                                        Shirts newShirts = new Shirts(base.brand, base.material, base.size, base.price, base.quantity,
+                                                sleeveType, hasCollar);
+
+                                        store.addNewClothes(newShirts, base.quantity);
                                         System.out.println("\n[УВАГА] - Об'єкт класу Shirts успішно створено!");
                                         status = true;
+                                        LOGGER.info("Об'єкт типу {} з UUID: {} - успішно створено", newShirts.getClass().getSimpleName(), newShirts.getUuid());
                                     } catch (NullPointerException e) {
                                         System.out.println("\n[ПОМИЛКА] - Введено значення null у поле об'єкта!");
+                                        LOGGER.warn("Введено значення null у поле об'єкта");
                                     } catch (NumberFormatException e) {
                                         System.out.println("\n[ПОМИЛКА] - Введено нечислове значення!");
+                                        LOGGER.warn("Введено нечислове значення");
                                     } catch (IllegalArgumentException e) {
                                         System.out.println("\n[ПОМИЛКА] - " + e.getMessage());
+                                        LOGGER.warn("{}", e.getMessage());
+                                    } catch (InvalidFieldValueException e) {
+                                        System.out.println("\n[ПОМИЛКА] - " + e.getMessage());
+                                        LOGGER.warn("{}", e.getMessage());
                                     }
+
                                 }
                                 break;
                             case "3":
@@ -121,19 +146,28 @@ public class Main {
                                         System.out.print("Вкажіть обхват грудей (см): ");
                                         double chestCircumference = Double.parseDouble(sc.nextLine());
 
-                                        store.addNewClothes(new Dress(
+                                        Dress newDress = new Dress(
                                                 base.brand, base.material, base.size,
                                                 base.price, base.quantity,
                                                 waistCircumference, dressColor, hipCircumference, chestCircumference
-                                        ), base.quantity);
+                                        );
+
+                                        store.addNewClothes(newDress, base.quantity);
                                         System.out.println("\n[УВАГА] - Об'єкт класу Dress успішно створено!");
                                         status = true;
+                                        LOGGER.info("Об'єкт типу {} з UUID: {} - успішно створено", newDress.getClass().getSimpleName(), newDress.getUuid());
                                     } catch (NullPointerException e) {
                                         System.out.println("\n[ПОМИЛКА] - Введено значення null у поле об'єкта!");
+                                        LOGGER.warn("Введено значення null у поле об'єкта");
                                     } catch (NumberFormatException e) {
                                         System.out.println("\n[ПОМИЛКА] - Введено нечислове значення!");
+                                        LOGGER.warn("Введено нечислове значення");
                                     } catch (IllegalArgumentException e) {
                                         System.out.println("\n[ПОМИЛКА] - " + e.getMessage());
+                                        LOGGER.warn("{}", e.getMessage());
+                                    } catch (InvalidFieldValueException e) {
+                                        System.out.println("\n[ПОМИЛКА] - " + e.getMessage());
+                                        LOGGER.warn("{}", e.getMessage());
                                     }
                                 }
                                 break;
@@ -150,19 +184,27 @@ public class Main {
                                         System.out.print("Чи є манжет? (так / ні): ");
                                         boolean hasCuff = readYesNo(sc);
 
-                                        store.addNewClothes(new Jacket(
+                                        Jacket newJacket = new Jacket(
                                                 base.brand, base.material, base.size,
                                                 base.price, base.quantity,
                                                 jacketType, hasCuff
-                                        ), base.quantity);
+                                        );
+                                        store.addNewClothes(newJacket, base.quantity);
                                         System.out.println("\n[УВАГА] - Об'єкт класу Jacket успішно створено!");
                                         status = true;
+                                        LOGGER.info("Об'єкт типу {} з UUID: {} - успішно створено", newJacket.getClass().getSimpleName(), newJacket.getUuid());
                                     } catch (NullPointerException e) {
                                         System.out.println("\n[ПОМИЛКА] - Введено значення null у поле об'єкта!");
+                                        LOGGER.warn("Введено значення null у поле об'єкта");
                                     } catch (NumberFormatException e) {
                                         System.out.println("\n[ПОМИЛКА] - Введено нечислове значення!");
+                                        LOGGER.warn("Введено нечислове значення");
                                     } catch (IllegalArgumentException e) {
                                         System.out.println("\n[ПОМИЛКА] - " + e.getMessage());
+                                        LOGGER.warn("{}", e.getMessage());
+                                    } catch (InvalidFieldValueException e) {
+                                        System.out.println("\n[ПОМИЛКА] - " + e.getMessage());
+                                        LOGGER.warn("{}", e.getMessage());
                                     }
                                 }
                                 break;
@@ -192,6 +234,7 @@ public class Main {
                     FileManager.saveToJson(store.getClothesList(), FILE_NAME);
                     System.out.println("\n[УВАГА] - Завершення роботи програми...");
                     isProgramRunning = false;
+                    LOGGER.info("Завершення роботи програми");
                     break;
                 default:
                     System.out.println("\n[УВАГА] - Оберіть один із варіантів виконання програми!");
@@ -217,6 +260,7 @@ public class Main {
         }
 
     }
+
     private static Base readBaseClothes(Scanner sc) {
         System.out.print("\nНазвіть бренд одягу: ");
         String brand = sc.nextLine();
@@ -269,6 +313,7 @@ public class Main {
                     }
                     catch(IllegalArgumentException e) {
                         System.out.println("\n[ПОМИЛКА] - Введено неправильний формат (Формат: xxxxxxxx-xxxx-Mxxx-Nxxx-xxxxxxxxxxxx)!");
+                        LOGGER.warn("Введено неправильний формат (Формат: xxxxxxxx-xxxx-Mxxx-Nxxx-xxxxxxxxxxxx)");
                     }
                     break;
                 case "2":
@@ -286,7 +331,8 @@ public class Main {
                         Size size = Size.valueOf(sc.nextLine().trim().toUpperCase());
                         printResult(store.searchBySize(size));
                     } catch (IllegalArgumentException e) {
-                        System.out.println("\n[ПОМИЛКА] - Некоректний розмір! Оберіть значення зі списку.");
+                        System.out.println("\n[ПОМИЛКА] - Некоректний розмір! Оберіть значення зі списку!");
+                        LOGGER.warn("Некоректний розмір! Оберіть значення зі списку");
                     }
                     break;
                 case "4":
@@ -302,6 +348,7 @@ public class Main {
                         }
                     } catch (NumberFormatException e) {
                         System.out.println("\n[ПОМИЛКА] - Введено нечислове значення!");
+                        LOGGER.warn("Введено нечислове значення");
                     }
                     break;
                 case "5":
@@ -405,6 +452,7 @@ public class Main {
             uuid = UUID.fromString(str);
         } catch (IllegalArgumentException e) {
             System.out.println("\n[ПОМИЛКА] - Введено неправильний формат (Формат: xxxxxxxx-xxxx-Mxxx-Nxxx-xxxxxxxxxxxx)!");
+            LOGGER.warn("Введено неправильний формат (Формат: xxxxxxxx-xxxx-Mxxx-Nxxx-xxxxxxxxxxxx)");
             return;
         }
 
@@ -467,14 +515,24 @@ public class Main {
                     if (store.update(clothes, updatedClothes)) {
                         clothes = updatedClothes;
                         System.out.println("\n[УСПІХ] - Об'єкт успішно оновлено!");
+                        LOGGER.info("Об'єкт типу {} з UUID: {} - успішно оновлено", clothes.getClass().getSimpleName(), clothes.getUuid());
                     } else {
                         System.out.println("\n[ПОМИЛКА] - Не вдалося оновити об'єкт у магазині!");
+                        LOGGER.warn("Об'єкт типу {} з UUID: {} - не вдалося оновити", clothes.getClass().getSimpleName(), clothes.getUuid());
                     }
                 }
             } catch (NumberFormatException e) {
                 System.out.println("\n[ПОМИЛКА] - Введено нечислове значення!");
-            } catch (IllegalArgumentException e) {
+                LOGGER.warn("Введено нечислове значення");
+            } catch (ObjectNotFoundException e) {
                 System.out.println("\n[ПОМИЛКА] - " + e.getMessage());
+                LOGGER.warn("{}", e.getMessage());
+            } catch(IllegalArgumentException e) {
+                System.out.println("\n[ПОМИЛКА] - " + e.getMessage());
+                LOGGER.warn("{}", e.getMessage());
+            } catch (InvalidFieldValueException e) {
+                System.out.println("\n[ПОМИЛКА] - " + e.getMessage());
+                LOGGER.warn("{}", e.getMessage());
             }
         }
     }
@@ -587,6 +645,7 @@ public class Main {
             uuid = UUID.fromString(str);
         } catch (IllegalArgumentException e) {
             System.out.println("\n[ПОМИЛКА] - Введено неправильний формат (Формат: xxxxxxxx-xxxx-Mxxx-Nxxx-xxxxxxxxxxxx)!");
+            LOGGER.warn("Введено неправильний формат (Формат: xxxxxxxx-xxxx-Mxxx-Nxxx-xxxxxxxxxxxx)");
             return;
         }
 
@@ -608,17 +667,25 @@ public class Main {
                 isValidAnswer = true;
             } catch (IllegalArgumentException e) {
                 System.out.println("\n[ПОМИЛКА] - " + e.getMessage());
+                LOGGER.warn("{}", e.getMessage());
             }
         }
 
-        if (isConfirmed) {
-            if (store.delete(target)) {
-                System.out.println("\n[УСПІХ] - Об'єкт успішно видалено з магазину!");
+        try {
+            if (isConfirmed) {
+                if (store.delete(target)) {
+                    System.out.println("\n[УСПІХ] - Об'єкт успішно видалено з магазину!");
+                    LOGGER.info("Об'єкт типу {} з UUID: {} - успішно видалено", target.getClass().getSimpleName(), target.getUuid());
+                } else {
+                    System.out.println("\n[ПОМИЛКА] - Не вдалося видалити об'єкт!");
+                    LOGGER.warn("Об'єкт типу {} з UUID: {} - не вдалося видалити", target.getClass().getSimpleName(), target.getUuid());
+                }
             } else {
-                System.out.println("\n[ПОМИЛКА] - Не вдалося видалити об'єкт!");
+                System.out.println("\n[ПОВІДОМЛЕННЯ] - Видалення скасовано.");
             }
-        } else {
-            System.out.println("\n[ПОВІДОМЛЕННЯ] - Видалення скасовано.");
+        } catch(ObjectNotFoundException e) {
+            System.out.println("\n[ПОМИЛКА] - " + e.getMessage());
+            LOGGER.warn("{}", e.getMessage());
         }
     }
 }

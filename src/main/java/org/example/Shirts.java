@@ -64,11 +64,11 @@ public class Shirts extends Clothes {
     /**
      * Сетер для встановлення типу рукава.
      * @param sleeveType тип рукава
-     * @throws IllegalArgumentException Якщо внесено null-значення або порожній рядок
+     * @throws InvalidFieldValueException Якщо внесено null-значення або порожній рядок
      */
     public void setSleeveType(String sleeveType) {
         if(sleeveType == null || sleeveType.trim().isEmpty()){
-            throw new IllegalArgumentException("Поле sleeveType має бути заповненим!");
+            throw new InvalidFieldValueException("Поле sleeveType має бути заповненим!");
         }
         this.sleeveType = sleeveType;
     }

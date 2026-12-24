@@ -80,11 +80,11 @@ public abstract class Clothes implements Comparable<Clothes>, Identifiable {
      * Сетер для встановлення значення ціни в об'єкт.
      * Всередині методу виконується перевірка на коректність внесеного значення.
      * @param price ціна
-     * @throws IllegalArgumentException Якщо встановлена ціна менше нуля
+     * @throws InvalidFieldValueException Якщо встановлена ціна менше нуля
      */
     public void setPrice(double price) {
         if (price < 0) {
-            throw new IllegalArgumentException("Ціна не може бути менше нуля!");
+            throw new InvalidFieldValueException("Ціна не може бути менше нуля!");
         }
         this.price = price;
     }
@@ -101,11 +101,11 @@ public abstract class Clothes implements Comparable<Clothes>, Identifiable {
      * Сетер для встановлення значення назви бренду в об'єкт.
      * Всередині методу виконується перевірка на коректність внесеного значення.
      * @param brand назва бренду
-     * @throws IllegalArgumentException Якщо встановлений бренд має порожнє або null значення
+     * @throws InvalidFieldValueException Якщо встановлений бренд має порожнє або null значення
      */
     public void setBrand(String brand) {
         if (brand == null || brand.trim().isEmpty()) {
-            throw new IllegalArgumentException("Поле brand має бути заповненим!");
+            throw new InvalidFieldValueException("Поле brand має бути заповненим!");
         }
         this.brand = brand;
     }
@@ -122,11 +122,11 @@ public abstract class Clothes implements Comparable<Clothes>, Identifiable {
      * Сетер для встановлення значення назви матеріалу в об'єкт.
      * Всередині методу виконується перевірка на коректність внесеного значення.
      * @param material матеріал тканини
-     * @throws IllegalArgumentException Якщо встановлений матеріал має порожнє або null значення
+     * @throws InvalidFieldValueException Якщо встановлений матеріал має порожнє або null значення
      */
     public void setMaterial(String material) {
         if (material == null || material.trim().isEmpty()) {
-            throw new IllegalArgumentException("Поле material має бути заповненим!");
+            throw new InvalidFieldValueException("Поле material має бути заповненим!");
         }
         this.material = material;
     }
@@ -143,11 +143,11 @@ public abstract class Clothes implements Comparable<Clothes>, Identifiable {
      * Сетер для встановлення значення розміру в об'єкт.
      * Всередині методу виконується перевірка на коректність внесеного значення.
      * @param size розмір одягу
-     * @throws IllegalArgumentException Якщо встановлений розмір має порожнє або null значення
+     * @throws InvalidFieldValueException Якщо встановлений розмір має порожнє або null значення
      */
     public void setSize(Size size) {
         if (size == null) {
-            throw new IllegalArgumentException("Поле size має бути заповненим!");
+            throw new InvalidFieldValueException("Поле size має бути заповненим!");
         }
         this.size = size;
     }
@@ -162,11 +162,11 @@ public abstract class Clothes implements Comparable<Clothes>, Identifiable {
      * Сетер для встановлення значення кількості залишків в об'єкт.
      * Всередині методу виконується перевірка на коректність внесеного значення.
      * @param quantity к-сть на складі
-     * @throws IllegalArgumentException Якщо встановлене значення менше нуля
+     * @throws InvalidFieldValueException Якщо встановлене значення менше нуля
      */
     public void setQuantity(int quantity) {
         if (quantity < 0) {
-            throw new IllegalArgumentException("Кількість товару не може бути менше нуля!");
+            throw new InvalidFieldValueException("Кількість товару не може бути менше нуля!");
         }
         this.quantity = quantity;
     }

@@ -7,6 +7,8 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.JsonSyntaxException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.File;
 import java.io.FileReader;
@@ -22,6 +24,8 @@ import java.util.List;
  * Клас для збереження та завантаження колекції одягу у форматі JSON.
  */
 public class FileManager {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(FileManager.class);
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
@@ -42,8 +46,10 @@ public class FileManager {
         try (Writer writer = new FileWriter(fileName, StandardCharsets.UTF_8)) {
             GSON.toJson(jsonArray, writer);
             System.out.println("\n[УВАГА] - Дані успішно збережено у файл " + fileName);
+            LOGGER.info("Дані успішно збережено у файл {}", fileName);
         } catch (IOException e) {
             System.out.println("\n[ПОМИЛКА] - Не вдалося записати дані у файл: " + e.getMessage());
+            LOGGER.error("Не вдалося записати дані у файл {}: {}", fileName, e.getMessage());
         }
     }
 
@@ -59,6 +65,7 @@ public class FileManager {
 
         if (!file.exists()) {
             System.out.println("\n[УВАГА] - Файл " + fileName + " не знайдено. Починаємо з порожнього списку.");
+            LOGGER.warn("Файл {} не знайдено. Починаємо з порожнього списку", fileName);
             return result;
         }
 
@@ -70,6 +77,7 @@ public class FileManager {
             }
             if (!rootElement.isJsonArray()) {
                 System.out.println("\n[ПОМИЛКА] - Некоректна структура JSON: очікувався масив об'єктів.");
+                LOGGER.warn("Некоректна структура JSON: очікувався масив об'єктів");
                 return result;
             }
 
@@ -78,28 +86,22 @@ public class FileManager {
             for (int i = 0; i < jsonArray.size(); i++) {
                 JsonElement element = jsonArray.get(i);
                 try {
-                    if (!element.isJsonObject()) {
-                        throw new IllegalArgumentException("Елемент не є JSON-об'єктом.");
-                    }
-
-                    JsonObject obj = element.getAsJsonObject();
-                    if (!obj.has("type") || obj.get("type").isJsonNull()) {
-                        throw new IllegalArgumentException("Відсутнє обов'язкове поле 'type'.");
-                    }
-
-                    String type = obj.get("type").getAsString();
-                    Clothes validatedItem = parseAndValidate(obj, type);
+                    Clothes validatedItem = parseElement(element);
                     result.add(validatedItem);
-                } catch (IllegalArgumentException | NullPointerException | JsonSyntaxException e) {
+                } catch (InvalidFieldValueException | NullPointerException | JsonSyntaxException | NotJSONObjectException e) {
                     System.out.println("[ПОМИЛКА] - Пропущено некоректний запис №" + (i + 1) + ": " + e.getMessage());
+                    LOGGER.warn("Пропущено некоректний запис №{}: {}", i+1, e.getMessage());
                 }
             }
 
             System.out.println("\n[УВАГА] - Завантажено об'єктів із файлу " + fileName + ": " + result.size());
+            LOGGER.info("Завантажено об'єктів із файлу {}: {}", fileName, result.size());
         } catch (IOException e) {
             System.out.println("\n[ПОМИЛКА] - Помилка читання файлу: " + e.getMessage());
+            LOGGER.error("Помилка читання файлу {}: {}", fileName, e.getMessage());
         } catch (JsonSyntaxException e) {
             System.out.println("\n[ПОМИЛКА] - Пошкоджений формат JSON у файлі " + fileName + ": " + e.getMessage());
+            LOGGER.error("Пошкоджений формат JSON у файлі {}: {}", fileName, e.getMessage());
         }
 
         return result;
@@ -119,7 +121,29 @@ public class FileManager {
             case "Jacket":
                 return new Jacket(GSON.fromJson(obj, Jacket.class));
             default:
-                throw new IllegalArgumentException("Невідомий тип об'єкта: " + type);
+                throw new InvalidFieldValueException("Невідомий тип об'єкта: " + type);
         }
+    }
+
+    /**
+     * Перевіряє JSON-елемент та перетворює його на валідний об'єкт ієрархії Clothes.
+     *
+     * @param element елемент JSON-масиву
+     * @return валідний об'єкт Clothes
+     * @throws NotJSONObjectException     якщо елемент не є JSON-об'єктом
+     * @throws InvalidFieldValueException якщо відсутнє поле type, тип невідомий або поля некоректні
+     */
+    static Clothes parseElement(JsonElement element) {
+        if (element == null || !element.isJsonObject()) {
+            throw new NotJSONObjectException("Елемент не є JSON-об'єктом.");
+        }
+
+        JsonObject obj = element.getAsJsonObject();
+        if (!obj.has("type") || obj.get("type").isJsonNull()) {
+            throw new InvalidFieldValueException("Відсутнє обов'язкове поле 'type'.");
+        }
+
+        String type = obj.get("type").getAsString();
+        return parseAndValidate(obj, type);
     }
 }
